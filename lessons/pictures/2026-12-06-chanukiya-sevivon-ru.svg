@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+<title>Ханукия и севивон</title>
+<style>
+text { font-family: Arial, Helvetica, "Noto Sans Hebrew", sans-serif; text-anchor: middle; fill: #1a202c; }
+.he { font-size: 24px; font-weight: 700; }
+.tr { font-size: 16px; font-style: italic; fill: #4a5568; }
+.en { font-size: 16px; fill: #2b6cb0; font-weight: 700; }
+.big { font-size: 26px; font-weight: 700; fill: #ffffff; }
+</style>
+<path d="M230 376 L370 376 L345 350 L255 350 Z" fill="#d69e2e"/>
+<rect x="290" y="262" width="20" height="90" fill="#d69e2e"/>
+<rect x="60" y="254" width="480" height="14" rx="7" fill="#d69e2e"/>
+<rect x="294" y="192" width="12" height="64" fill="#d69e2e"/>
+<rect x="66" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="72" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M80 146 Q89 162 80 174 Q71 162 80 146 Z" fill="#f6ad55"/><path d="M80 156 Q84 165 80 172 Q76 165 80 156 Z" fill="#fefcbf"/>
+<rect x="121" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="127" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M135 146 Q144 162 135 174 Q126 162 135 146 Z" fill="#f6ad55"/><path d="M135 156 Q139 165 135 172 Q131 165 135 156 Z" fill="#fefcbf"/>
+<rect x="176" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="182" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M190 146 Q199 162 190 174 Q181 162 190 146 Z" fill="#f6ad55"/><path d="M190 156 Q194 165 190 172 Q186 165 190 156 Z" fill="#fefcbf"/>
+<rect x="231" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="237" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M245 146 Q254 162 245 174 Q236 162 245 146 Z" fill="#f6ad55"/><path d="M245 156 Q249 165 245 172 Q241 165 245 156 Z" fill="#fefcbf"/>
+<rect x="286" y="186" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="292" y="116" width="16" height="70" rx="2" fill="#f6ad55" stroke="#dd6b20" stroke-width="1"/>
+<path d="M300 86 Q309 102 300 114 Q291 102 300 86 Z" fill="#f6ad55"/><path d="M300 96 Q304 105 300 112 Q296 105 300 96 Z" fill="#fefcbf"/>
+<rect x="341" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="347" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M355 146 Q364 162 355 174 Q346 162 355 146 Z" fill="#f6ad55"/><path d="M355 156 Q359 165 355 172 Q351 165 355 156 Z" fill="#fefcbf"/>
+<rect x="396" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="402" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M410 146 Q419 162 410 174 Q401 162 410 146 Z" fill="#f6ad55"/><path d="M410 156 Q414 165 410 172 Q406 165 410 156 Z" fill="#fefcbf"/>
+<rect x="451" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="457" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M465 146 Q474 162 465 174 Q456 162 465 146 Z" fill="#f6ad55"/><path d="M465 156 Q469 165 465 172 Q461 165 465 156 Z" fill="#fefcbf"/>
+<rect x="506" y="246" width="28" height="9" rx="3" fill="#d69e2e"/>
+<rect x="512" y="176" width="16" height="70" rx="2" fill="#90cdf4" stroke="#4299e1" stroke-width="1"/>
+<path d="M520 146 Q529 162 520 174 Q511 162 520 146 Z" fill="#f6ad55"/><path d="M520 156 Q524 165 520 172 Q516 165 520 156 Z" fill="#fefcbf"/>
+<text x="300" y="26" class="he">שַׁמָּשׁ</text><text x="300" y="46" class="tr">Шамаш</text><text x="300" y="64" class="en">Свеча-помощник</text>
+<text x="80" y="86" class="he">נֵר</text><text x="80" y="106" class="tr">Нер</text><text x="80" y="124" class="en">Свеча</text>
+<text x="465" y="318" class="he">חֲנֻכִּיָּה</text><text x="465" y="338" class="tr">Ханукия</text><text x="465" y="356" class="en">Ханукальный светильник</text>
+<rect x="630" y="58" width="20" height="56" rx="6" fill="#2c5282"/>
+<path d="M580 226 L700 226 L646 300 Q640 308 634 300 Z" fill="#2c5282"/>
+<rect x="580" y="108" width="120" height="122" rx="12" fill="#3182ce"/>
+<text x="640" y="190" class="big" style="font-size:64px">נ</text>
+<text x="640" y="334" class="he">סְבִיבוֹן</text><text x="640" y="354" class="tr">Севивон</text><text x="640" y="372" class="en">Волчок</text>
+<text x="865" y="40" class="he">נֵס גָּדוֹל הָיָה שָׁם</text>
+<circle cx="770" cy="100" r="27" fill="#3182ce"/>
+<text x="770" y="110" class="big" style="font-size:28px">נ</text>
+<text x="890" y="96" class="he">נֵס</text>
+<text x="890" y="120" class="tr">Нес – <tspan class="en" style="font-style:normal">чудо</tspan></text>
+<circle cx="770" cy="175" r="27" fill="#3182ce"/>
+<text x="770" y="185" class="big" style="font-size:28px">ג</text>
+<text x="890" y="171" class="he">גָּדוֹל</text>
+<text x="890" y="195" class="tr">Гадол – <tspan class="en" style="font-style:normal">великое</tspan></text>
+<circle cx="770" cy="250" r="27" fill="#3182ce"/>
+<text x="770" y="260" class="big" style="font-size:28px">ה</text>
+<text x="890" y="246" class="he">הָיָה</text>
+<text x="890" y="270" class="tr">Һая – <tspan class="en" style="font-style:normal">было</tspan></text>
+<circle cx="770" cy="325" r="27" fill="#3182ce"/>
+<text x="770" y="332" class="big" style="font-size:20px">ש/פ</text>
+<text x="890" y="321" class="he">שָׁם / פֹּה</text>
+<text x="890" y="345" class="tr">Шам / По – <tspan class="en" style="font-style:normal">там / здесь</tspan></text>
+</svg>

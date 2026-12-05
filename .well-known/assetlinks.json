@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.israelshavit.hebrewclass",
+    "sha256_cert_fingerprints": [
+      "7D:A4:12:E8:48:7F:AF:A1:47:82:2C:71:45:A4:0C:8A:67:A1:3A:6E:D9:6B:11:BB:5D:0E:32:57:5B:E2:82:3A",
+      "55:F2:EE:C1:75:6F:68:7F:89:7C:7D:16:94:4F:5A:EF:67:8C:59:D0:40:5B:98:1E:45:4A:9F:0F:9D:C4:D2:64"
+    ]
+  }
+}]

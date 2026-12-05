@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google's Hebrew speech audio (used when Chrome has no Hebrew voice) refuses requests that carry a Referer. -->
+  <meta name="referrer" content="no-referrer">
+  <title>Hebrew Class</title>
+  <!-- Added to a phone's home screen, the site opens like an app, on the Word of the day. -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#2b6cb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hebrew Class">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="#/">Hebrew Class <span lang="he" dir="rtl" translate="no">עִבְרִית</span></a>
+    <div class="topnav-user" id="topuser"></div>
+  </header>
+  <nav class="mainnav no-print" id="topnav" aria-label="Main" hidden></nav>
+  <main id="app" aria-live="polite"></main>
+
+  <script src="version.js"></script>
+  <script src="config.js"></script>
+  <script src="lang/es.js"></script>
+  <script src="lang/pt.js"></script>
+  <script src="lang/fr.js"></script>
+  <script src="lang/ru.js"></script>
+  <script src="app.js"></script>
+  <script src="words/daily-words.js"></script>
+  <script src="words/daily-phrases.js"></script>
+  <script src="lessons/index.js"></script>
+  <script src="lessons/plan.js"></script>
+</body>
+</html>
