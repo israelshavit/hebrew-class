@@ -73,6 +73,11 @@
         location.replace("../");
         return;
       }
+      // Cloudflare (hebrew.shavit.com.au) sends the whole video when a part is asked for: an iPhone then
+      // won't play it at all, and nothing can skip ahead. GitHub Pages sends parts, so the video comes from there.
+      if (location.hostname === "hebrew.shavit.com.au") {
+        document.getElementById("video").src = "https://israelshavit.github.io/hebrew-class/intro/intro.mp4";
+      }
       var ios = document.getElementById("ios");
       document.getElementById("ios-close").addEventListener("click", function () { ios.hidden = true; add.focus(); });
       var video = document.getElementById("video");
