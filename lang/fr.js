@@ -501,7 +501,29 @@ window.HebrewClass.text.fr = {
   "Questions, or to ask for your data to be deleted:": "Des questions, ou pour demander la suppression de tes données :",
   "Questions, or to ask for your data to be deleted: ask your teacher.": "Des questions, ou pour demander la suppression de tes données : demande à [ton professeur].",
   "Last updated: {date}": "Dernière mise à jour : {date}",
-  "Back to the lessons": "Retour aux leçons"
+  "Back to the lessons": "Retour aux leçons",
+
+  // Reminder to add an email or a PIN (Lessons page, and after a quiz)
+  "Add your email and a PIN": "Ajoute ton e-mail et un code PIN",
+  "Add your email": "Ajoute ton e-mail",
+  "Choose a PIN": "Choisis un code PIN",
+  "It's optional, and it keeps your progress safe.": "C'est facultatif, et ça protège ta progression.",
+  "Email:": "E-mail :",
+  "If you forget your PIN, we'll send you a code. Your teacher can also reach you.": "Si tu oublies ton code PIN, on t'envoie un code. [Ton professeur] peut aussi te contacter.",
+  "PIN:": "Code PIN :",
+  "Only you can see your progress, and nobody else can sign in with your name. You can also sign in on a new phone and keep your progress records.": "Personne d'autre que toi ne peut voir ta progression ni se connecter avec ton nom. Tu peux aussi te connecter sur un nouveau téléphone et garder l'historique de ta progression.",
+  "PIN (4 to 8 digits)": "Code PIN (4 à 8 chiffres)",
+  "You'll need it to sign in again.": "Tu en auras besoin pour te reconnecter.",
+  "Save": "Enregistrer",
+  "Not now": "Pas maintenant",
+  "Thank you! Your email and PIN are saved.": "Merci ! Ton e-mail et ton code PIN sont enregistrés.",
+  "Thank you! Your email is saved.": "Merci ! Ton e-mail est enregistré.",
+  "Thank you! Your PIN is saved. You'll need it to sign in again.": "Merci ! Ton code PIN est enregistré. Tu en auras besoin pour te reconnecter.",
+  "Close": "Fermer",
+  "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Cet e-mail est déjà enregistré pour un autre nom. Si c'est toi, déconnecte-toi, puis reconnecte-toi avec ce nom.",
+  "Your name already has a PIN.": "Ton nom a déjà un code PIN.",
+  "Type your email or a PIN, or press Not now.": "Écris ton e-mail ou un code PIN, ou appuie sur Pas maintenant.",
+  "Couldn't save it. Try again.": "Impossible d'enregistrer. Réessaie."
 };
 
 // How the texts above name the teacher: "le professeur", as the teacher asked.

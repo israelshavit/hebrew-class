@@ -704,6 +704,7 @@
     state.route = parseHash();
     if (state.route.tab !== openLessonMenu) openLessonMenu = null; // only the Quiz or Word by word button keeps its list open on its own page
     rememberLesson();
+    details.saved = ""; // "Thank you!" was for the page it was said on
     if (state.quiz && state.quiz.lessonId !== state.route.lessonId) state.quiz = null;
     if (state.cards && state.cards.lessonId !== state.route.lessonId) state.cards = null;
     stopListening();
@@ -752,6 +753,10 @@
     var app = document.getElementById("app");
     var view = state.route.view;
     var lesson = view === "lesson" ? findLesson(state.route.lessonId) : null;
+    // The reminder's boxes keep the cursor if the page redraws while someone types
+    // (the championship board arriving, say).
+    var typing = document.activeElement && /^remind-/.test(document.activeElement.id || "") ? document.activeElement : null;
+    var caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
     app.textContent = "";
     renderNav();
     if (view === "teacher") app.appendChild(renderTeacher());
@@ -769,6 +774,11 @@
     markTitle();
     fitSheet();
     syncCall();
+    var again = typing && document.getElementById(typing.id);
+    if (again && again !== document.activeElement) {
+      again.focus();
+      try { again.setSelectionRange(caret[0], caret[1]); } catch (e) { /* an email box can't say where the cursor is */ }
+    }
   }
 
   /* ---------- Signing in ---------- */
@@ -799,6 +809,7 @@
     setAddressRef(""); // their own code goes on once it's known
     resetBoard(); // "Your points" belong to whoever is signed in
     forgetSuggestions();
+    resetDetails();
   }
 
   // A suggestion sent only to the teacher stays with whoever sent it: the list
@@ -833,6 +844,7 @@
     resetBoard();
     forgetSuggestions();
     forgetMyPoints();
+    resetDetails();
     var t = state.teacher;
     t.passcode = "";
     t.board = null;
@@ -885,6 +897,7 @@
         }
         loadForRoute();
         sendPlace();
+        countVisitDay();
       }
       render();
     }
@@ -915,6 +928,201 @@
     }, function () {
       done(t("Couldn't reach the class service. Check your connection and try again."));
     });
+  }
+
+  /* ---------- Reminder to add an email or a PIN ----------
+     As the teacher asked: a student who signed in without an email or a PIN
+     sees, from the REMIND_FROM_DAY-th day they use the site on this browser, a
+     card saying what they're for, where they can add them (or close it). It's
+     on the Lessons page and under a quiz score just saved. "Not now" asks again
+     REMIND_AGAIN_DAYS later, every time, until the name has both. The
+     Google script's "details" says what the name has and saves what's added;
+     an older script answers "bad-request", and then there's no card. */
+
+  var REMIND_KEY = "hebrewClass.detailsReminder";
+  var REMIND_FROM_DAY = 3;
+  var REMIND_AGAIN_DAYS = 14;
+
+  // What the script said for this name, and the card's form.
+  var details = { forKey: "", info: null, loading: false, off: false, busy: false, error: "", saved: "", email: "", pin: "" };
+
+  function resetDetails() {
+    details = { forKey: "", info: null, loading: false, off: false, busy: false, error: "", saved: "", email: "", pin: "" };
+  }
+
+  // { key, days, last, snoozed, until, never } for the student signed in on this browser.
+  function reminderRecord() {
+    var rec = null;
+    try { rec = JSON.parse(readSetting(REMIND_KEY, "null")); } catch (e) { /* start again */ }
+    var key = state.student ? studentKey(state.student.name) : "";
+    return rec && rec.key === key ? rec : { key: key, days: 0, last: "", snoozed: 0, until: "", never: false };
+  }
+
+  function saveReminderRecord(rec) {
+    writeSetting(REMIND_KEY, JSON.stringify(rec));
+  }
+
+  // One more day of using the site, counted once a day (each time the site opens, or at sign-in).
+  function countVisitDay() {
+    if (!state.student || isTeacher()) return;
+    var rec = reminderRecord();
+    var today = dayKey(new Date());
+    // On localhost only, ?remind shows the card now (as if on the third day), to try it.
+    if (config.testing && /[?&]remind\b/.test(location.search)) {
+      rec = { key: rec.key, days: REMIND_FROM_DAY, last: today, snoozed: 0, until: "", never: false };
+      saveReminderRecord(rec);
+      return;
+    }
+    if (rec.last === today) return;
+    rec.days = (rec.days || 0) + 1;
+    rec.last = today;
+    saveReminderRecord(rec);
+  }
+
+  function reminderDue() {
+    if (!state.student || isTeacher() || !config.resultsUrl) return false;
+    var rec = reminderRecord();
+    return !rec.never && rec.days >= REMIND_FROM_DAY && (!rec.until || dayKey(new Date()) >= rec.until);
+  }
+
+  function stopReminding() {
+    var rec = reminderRecord();
+    rec.snoozed = (rec.snoozed || 0) + 1;
+    var later = new Date();
+    later.setDate(later.getDate() + REMIND_AGAIN_DAYS);
+    rec.until = dayKey(later);
+    saveReminderRecord(rec);
+    details.saved = "";
+    details.error = "";
+    render();
+  }
+
+  function loadDetails() {
+    var key = studentKey(state.student.name);
+    if (details.forKey === key || details.loading) return;
+    details.loading = true;
+    callBackend(asStudent({ action: "details" })).then(function (res) {
+      details.loading = false;
+      details.forKey = key;
+      if (res && res.ok) {
+        details.info = { hasEmail: !!res.hasEmail, hasPin: !!res.hasPin };
+        if (res.hasEmail && res.hasPin) {
+          var rec = reminderRecord();
+          rec.never = true; // nothing to ask for
+          saveReminderRecord(rec);
+        }
+      } else {
+        details.off = true; // an older script (bad-request), or a name it doesn't know: no card
+      }
+      render();
+    }, function () {
+      details.loading = false; // offline: try again next time the page draws
+    });
+  }
+
+  var DETAILS_ERRORS = {
+    "bad-email": "That email doesn't look right. You can also leave it empty.",
+    "bad-pin": "A PIN is 4 to 8 digits.",
+    "email-taken": "This email is already saved for another name. If that's you, sign out and sign in with that name.",
+    "has-pin": "Your name already has a PIN.",
+    "nothing": "Type your email or a PIN, or press Not now."
+  };
+
+  function saveDetails() {
+    var email = details.email.trim();
+    var pin = details.pin.trim();
+    if (!email && !pin) { details.error = t(DETAILS_ERRORS.nothing); render(); return; }
+    if (pin && !/^\d{4,8}$/.test(pin)) { details.error = t(DETAILS_ERRORS["bad-pin"]); render(); return; }
+    var body = asStudent({ action: "details" });
+    if (email) body.email = email;
+    if (pin) body.pin = pin;
+    details.busy = true;
+    details.error = "";
+    render();
+    callBackend(body).then(function (res) {
+      details.busy = false;
+      if (res && res.ok) {
+        if (res.token && res.token !== state.student.token) {
+          state.student.token = res.token; // the PIN is set: requests now need its token
+          writeSetting("hebrewClass.student", JSON.stringify(state.student));
+        }
+        if (email) {
+          live.email = email; // ready for joining the live class, as at sign-in
+          writeSetting("hebrewClass.liveEmail", email);
+        }
+        details.info = { hasEmail: !!res.hasEmail, hasPin: !!res.hasPin };
+        details.saved = email && pin ? "both" : email ? "email" : "pin";
+        details.email = "";
+        details.pin = "";
+        var rec = reminderRecord();
+        if (res.hasEmail && res.hasPin) rec.never = true;
+        else {
+          var later = new Date(); // one of the two added: ask for the other in REMIND_AGAIN_DAYS
+          later.setDate(later.getDate() + REMIND_AGAIN_DAYS);
+          rec.until = dayKey(later);
+        }
+        saveReminderRecord(rec);
+      } else {
+        details.error = DETAILS_ERRORS[res && res.error] ? t(DETAILS_ERRORS[res.error]) : backendMessage(res, "Couldn't save it. Try again.");
+      }
+      render();
+    }, function () {
+      details.busy = false;
+      details.error = t("Couldn't reach the class service. Check your connection and try again.");
+      render();
+    });
+  }
+
+  function renderDetailsReminder() {
+    if (details.saved) {
+      var savedText = { both: "Thank you! Your email and PIN are saved.", email: "Thank you! Your email is saved.", pin: "Thank you! Your PIN is saved. You'll need it to sign in again." }[details.saved];
+      return el("p", { class: "notice good remind-saved", role: "status" }, [
+        t(savedText) + " ",
+        el("button", { class: "linklike", type: "button", text: t("Close"), onclick: function () { details.saved = ""; render(); } })
+      ]);
+    }
+    if (!reminderDue()) return null;
+    loadDetails();
+    var info = details.forKey === studentKey(state.student.name) ? details.info : null;
+    if (details.off || !info || (info.hasEmail && info.hasPin)) return null;
+    var needEmail = !info.hasEmail;
+    var needPin = !info.hasPin;
+    var emailInput = needEmail ? el("input", { type: "email", id: "remind-email", maxlength: "120", autocomplete: "email", value: details.email,
+      oninput: function (e) { details.email = e.target.value; } }) : null;
+    var pinInput = needPin ? el("input", { type: "password", id: "remind-pin", inputmode: "numeric", pattern: "[0-9]{4,8}", maxlength: "8", autocomplete: "off", value: details.pin,
+      oninput: function (e) { details.pin = e.target.value; } }) : null;
+    var title = needEmail && needPin ? "Add your email and a PIN" : needEmail ? "Add your email" : "Choose a PIN";
+    return el("section", { class: "card remind-card no-print", "aria-labelledby": "remind-title" }, [
+      el("button", { class: "remind-close", type: "button", "aria-label": t("Not now"), title: t("Not now"), text: "×", onclick: function () { stopReminding(); } }),
+      el("h2", { id: "remind-title", text: t(title) }),
+      el("p", { class: "remind-lede", text: t("It's optional, and it keeps your progress safe.") }),
+      el("ul", { class: "remind-why" }, [
+        needEmail ? el("li", null, [el("strong", { text: t("Email:") }), " ", t("If you forget your PIN, we'll send you a code. Your teacher can also reach you.")]) : null,
+        needPin ? el("li", null, [el("strong", { text: t("PIN:") }), " ", t("Only you can see your progress, and nobody else can sign in with your name. You can also sign in on a new phone and keep your progress records.")]) : null
+      ]),
+      el("form", {
+        onsubmit: function (e) {
+          e.preventDefault();
+          if (!details.busy) saveDetails();
+        }
+      }, [
+        needEmail ? el("div", { class: "field" }, [
+          el("label", { for: "remind-email", text: t("Email") }),
+          emailInput,
+          el("span", { class: "field-hint", text: t("Only your teacher sees it.") })
+        ]) : null,
+        needPin ? el("div", { class: "field" }, [
+          el("label", { for: "remind-pin", text: t("PIN (4 to 8 digits)") }),
+          pinInput,
+          el("span", { class: "field-hint", text: t("You'll need it to sign in again.") })
+        ]) : null,
+        details.error ? el("p", { class: "notice error", role: "alert", text: details.error }) : null,
+        el("div", { class: "actions" }, [
+          el("button", { class: "btn primary", type: "submit", disabled: details.busy, text: details.busy ? t("Saving…") : t("Save") }),
+          el("button", { class: "btn", type: "button", disabled: details.busy, text: t("Not now"), onclick: function () { stopReminding(); } })
+        ])
+      ])
+    ]);
   }
 
   /* ---------- Invites ----------
@@ -1337,6 +1545,7 @@
 
   function renderHome() {
     var wrap = el("section", null, [
+      isTeacher() ? null : renderDetailsReminder(),
       renderBoard(),
       el("h1", { text: t("Weekly lessons") }),
       el("p", { class: "lede", text: t("Open a lesson to see and print its one-page sheet.") })
@@ -2716,7 +2925,9 @@
       }),
       el("a", { class: "btn", href: lessonUrl(lesson, "sheet"), text: t("Back to the lesson sheet") })
     ]));
-    return el("div", { class: "card" }, children);
+    // Just after a score is saved: a good moment to ask for an email or a PIN.
+    var remind = quiz.sendStatus === "sent" ? renderDetailsReminder() : null;
+    return el("div", null, [el("div", { class: "card" }, children), remind]);
   }
 
   /* ---------- Advanced Quiz ----------
@@ -6765,6 +6976,7 @@
       lessons.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
       state.route = parseHash();
       rememberLesson();
+      countVisitDay();
       loadForRoute();
       render();
       startLivePolling();

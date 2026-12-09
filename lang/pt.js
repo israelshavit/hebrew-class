@@ -501,7 +501,29 @@ window.HebrewClass.text.pt = {
   "Questions, or to ask for your data to be deleted:": "Dúvidas, ou para pedir que seus dados sejam excluídos:",
   "Questions, or to ask for your data to be deleted: ask your teacher.": "Dúvidas, ou para pedir que seus dados sejam excluídos: fale com [seu professor].",
   "Last updated: {date}": "Última atualização: {date}",
-  "Back to the lessons": "Voltar para as aulas"
+  "Back to the lessons": "Voltar para as aulas",
+
+  // Reminder to add an email or a PIN (Lessons page, and after a quiz)
+  "Add your email and a PIN": "Adicione seu e-mail e um PIN",
+  "Add your email": "Adicione seu e-mail",
+  "Choose a PIN": "Escolha um PIN",
+  "It's optional, and it keeps your progress safe.": "É opcional e mantém seu progresso seguro.",
+  "Email:": "E-mail:",
+  "If you forget your PIN, we'll send you a code. Your teacher can also reach you.": "Se você esquecer seu PIN, enviamos um código. [Seu professor] também pode entrar em contato com você.",
+  "PIN:": "PIN:",
+  "Only you can see your progress, and nobody else can sign in with your name. You can also sign in on a new phone and keep your progress records.": "Só você pode ver seu progresso, e ninguém mais pode entrar com o seu nome. Você também pode entrar em um celular novo e manter seu histórico de progresso.",
+  "PIN (4 to 8 digits)": "PIN (de 4 a 8 dígitos)",
+  "You'll need it to sign in again.": "Você vai precisar dele para entrar de novo.",
+  "Save": "Salvar",
+  "Not now": "Agora não",
+  "Thank you! Your email and PIN are saved.": "Obrigado! Seu e-mail e seu PIN foram salvos.",
+  "Thank you! Your email is saved.": "Obrigado! Seu e-mail foi salvo.",
+  "Thank you! Your PIN is saved. You'll need it to sign in again.": "Obrigado! Seu PIN foi salvo. Você vai precisar dele para entrar de novo.",
+  "Close": "Fechar",
+  "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Este e-mail já está salvo com outro nome. Se for você, saia e entre de novo com esse nome.",
+  "Your name already has a PIN.": "Seu nome já tem um PIN.",
+  "Type your email or a PIN, or press Not now.": "Digite seu e-mail ou um PIN, ou toque em Agora não.",
+  "Couldn't save it. Try again.": "Não foi possível salvar. Tente de novo."
 };
 
 // How the texts above name the teacher: "o professor", as the teacher asked.

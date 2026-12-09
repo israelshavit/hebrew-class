@@ -504,5 +504,27 @@ window.HebrewClass.text.ru = {
   "Questions, or to ask for your data to be deleted:": "Вопросы или просьба удалить твои данные:",
   "Questions, or to ask for your data to be deleted: ask your teacher.": "Вопросы или просьба удалить твои данные: обратись к преподавателю.",
   "Last updated: {date}": "Последнее обновление: {date}",
-  "Back to the lessons": "Вернуться к урокам"
+  "Back to the lessons": "Вернуться к урокам",
+
+  // Reminder to add an email or a PIN (Lessons page, and after a quiz)
+  "Add your email and a PIN": "Добавь почту и PIN-код",
+  "Add your email": "Добавь почту",
+  "Choose a PIN": "Выбери PIN-код",
+  "It's optional, and it keeps your progress safe.": "Это необязательно, но так твой прогресс будет в безопасности.",
+  "Email:": "Почта:",
+  "If you forget your PIN, we'll send you a code. Your teacher can also reach you.": "Если забудешь PIN-код, мы пришлём код для входа. А ещё преподаватель сможет с тобой связаться.",
+  "PIN:": "PIN-код:",
+  "Only you can see your progress, and nobody else can sign in with your name. You can also sign in on a new phone and keep your progress records.": "Только ты видишь свой прогресс, и никто другой не сможет войти под твоим именем. А ещё можно войти на новом телефоне и сохранить историю своего прогресса.",
+  "PIN (4 to 8 digits)": "PIN-код (от 4 до 8 цифр)",
+  "You'll need it to sign in again.": "Он понадобится, чтобы снова войти.",
+  "Save": "Сохранить",
+  "Not now": "Не сейчас",
+  "Thank you! Your email and PIN are saved.": "Спасибо! Почта и PIN-код сохранены.",
+  "Thank you! Your email is saved.": "Спасибо! Почта сохранена.",
+  "Thank you! Your PIN is saved. You'll need it to sign in again.": "Спасибо! PIN-код сохранён. Он понадобится, чтобы снова войти.",
+  "Close": "Закрыть",
+  "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Эта почта уже сохранена для другого имени. Если это ты, выйди и войди под тем именем.",
+  "Your name already has a PIN.": "У твоего имени уже есть PIN-код.",
+  "Type your email or a PIN, or press Not now.": "Введи почту или PIN-код, или нажми «Не сейчас».",
+  "Couldn't save it. Try again.": "Не удалось сохранить. Попробуй ещё раз."
 };

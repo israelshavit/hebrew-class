@@ -499,5 +499,27 @@ window.HebrewClass.text.es = {
   "Questions, or to ask for your data to be deleted:": "Preguntas, o para pedir que se eliminen tus datos:",
   "Questions, or to ask for your data to be deleted: ask your teacher.": "Preguntas, o para pedir que se eliminen tus datos: pregúntale a tu docente.",
   "Last updated: {date}": "Última actualización: {date}",
-  "Back to the lessons": "Volver a las lecciones"
+  "Back to the lessons": "Volver a las lecciones",
+
+  // Reminder to add an email or a PIN (Lessons page, and after a quiz)
+  "Add your email and a PIN": "Agrega tu correo y un PIN",
+  "Add your email": "Agrega tu correo",
+  "Choose a PIN": "Elige un PIN",
+  "It's optional, and it keeps your progress safe.": "Es opcional y mantiene tu progreso seguro.",
+  "Email:": "Correo:",
+  "If you forget your PIN, we'll send you a code. Your teacher can also reach you.": "Si olvidas tu PIN, te enviamos un código. Además, tu docente puede contactarte.",
+  "PIN:": "PIN:",
+  "Only you can see your progress, and nobody else can sign in with your name. You can also sign in on a new phone and keep your progress records.": "Solo tú puedes ver tu progreso, y nadie más puede entrar con tu nombre. Además, puedes entrar en un teléfono nuevo y conservar tu registro de progreso.",
+  "PIN (4 to 8 digits)": "PIN (de 4 a 8 dígitos)",
+  "You'll need it to sign in again.": "Lo necesitarás para volver a entrar.",
+  "Save": "Guardar",
+  "Not now": "Ahora no",
+  "Thank you! Your email and PIN are saved.": "¡Gracias! Tu correo y tu PIN quedaron guardados.",
+  "Thank you! Your email is saved.": "¡Gracias! Tu correo quedó guardado.",
+  "Thank you! Your PIN is saved. You'll need it to sign in again.": "¡Gracias! Tu PIN quedó guardado. Lo necesitarás para volver a entrar.",
+  "Close": "Cerrar",
+  "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Este correo ya está guardado con otro nombre. Si eres tú, sal y vuelve a entrar con ese nombre.",
+  "Your name already has a PIN.": "Tu nombre ya tiene un PIN.",
+  "Type your email or a PIN, or press Not now.": "Escribe tu correo o un PIN, o toca Ahora no.",
+  "Couldn't save it. Try again.": "No se pudo guardar. Inténtalo de nuevo."
 };

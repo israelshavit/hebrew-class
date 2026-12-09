@@ -1341,3 +1341,17 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .privacy-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
 .privacy-card ul { margin: 0; padding-left: 20px; }
 .privacy-card li + li { margin-top: 6px; }
+
+/* Reminder to add an email or a PIN (Lessons page, and after a quiz) */
+.remind-card { position: relative; margin: 0 0 20px; border-color: var(--accent); background: var(--accent-soft); }
+.card + .remind-card { margin-top: 16px; }
+.remind-card h2 { margin: 0 32px 6px 0; font-size: 1.2rem; }
+.remind-lede { margin: 0 0 10px; color: var(--muted); }
+.remind-why { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.remind-card .field input { background: var(--surface); }
+.remind-card .actions { margin-top: 12px; }
+.remind-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.remind-close:hover { background: rgba(0, 0, 0, .06); }
+.remind-saved { margin: 0 0 20px; }
+.card + .remind-saved { margin-top: 16px; }
