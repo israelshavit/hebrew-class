@@ -490,6 +490,13 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .share-link { margin: 0; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .share-status { display: block; margin-top: 10px; color: var(--muted); font-size: .9rem; }
 .share-status:empty { display: none; }
+.share-qr { display: flex; align-items: center; gap: 20px; margin-top: 16px; }
+.share-qr-code { flex: none; width: 180px; height: 180px; }
+.share-qr p { margin: 0 0 12px; }
+@media (max-width: 480px) {
+  .share-qr { flex-direction: column; text-align: center; }
+  .share-qr-code { width: 220px; height: 220px; }
+}
 
 /* Add to home screen */
 .home-icon-card { display: flex; align-items: flex-start; gap: 20px; }

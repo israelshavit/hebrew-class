@@ -143,6 +143,9 @@ window.HebrewClass.text.ru = {
   // Share
   "Share Hebrew Class": "Поделиться Курсом иврита",
   "Send the link to a classmate or a friend.": "Отправь ссылку кому-нибудь из класса или знакомым.",
+  "QR code for Hebrew Class": "QR-код Курса иврита",
+  "Or show this code to someone next to you: they scan it with their phone's camera to open Hebrew Class.": "Или покажи этот код тому, кто рядом: его сканируют камерой телефона, и открывается Курс иврита.",
+  "Download the code": "Скачать код",
   "Hebrew Class: the weekly lesson sheet, short quizzes and a Hebrew word of the day.": "Курс иврита: лист урока на каждую неделю, короткие тесты и слово на иврите каждый день.",
   "Share…": "Поделиться…",
   "WhatsApp": "WhatsApp",

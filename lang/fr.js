@@ -140,6 +140,9 @@ window.HebrewClass.text.fr = {
   // Share
   "Share Hebrew Class": "Partager le Cours d'hébreu",
   "Send the link to a classmate or a friend.": "Envoie le lien à quelqu'un de la classe ou à un ami.",
+  "QR code for Hebrew Class": "Code QR du Cours d'hébreu",
+  "Or show this code to someone next to you: they scan it with their phone's camera to open Hebrew Class.": "Ou montre ce code à quelqu'un à côté de toi : il suffit de le scanner avec l'appareil photo du téléphone pour ouvrir le Cours d'hébreu.",
+  "Download the code": "Télécharger le code",
   "Hebrew Class: the weekly lesson sheet, short quizzes and a Hebrew word of the day.": "Cours d'hébreu : la fiche de la leçon de la semaine, des quiz courts et un mot d'hébreu par jour.",
   "Share…": "Partager…",
   "WhatsApp": "WhatsApp",

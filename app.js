@@ -1971,6 +1971,15 @@
           el("button", { class: "btn", type: "button", text: t("Copy link"), onclick: copyLink })
         ]),
         status
+      ]),
+      // To show someone in person: the QR code made in promo/ (qr.py), for
+      // the site's own address (without the student's invite code).
+      el("div", { class: "card share-qr" }, [
+        el("img", { class: "share-qr-code", src: "icons/qr-code.png", width: "180", height: "180", alt: t("QR code for Hebrew Class") }),
+        el("div", {}, [
+          el("p", { text: t("Or show this code to someone next to you: they scan it with their phone's camera to open Hebrew Class.") }),
+          el("a", { class: "btn", href: "icons/qr-code.png", download: "hebrew-class-qr.png", text: t("Download the code") })
+        ])
       ])
     ]);
   }
