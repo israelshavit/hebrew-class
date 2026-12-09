@@ -1355,3 +1355,10 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .remind-close:hover { background: rgba(0, 0, 0, .06); }
 .remind-saved { margin: 0 0 20px; }
 .card + .remind-saved { margin-top: 16px; }
+
+/* Sign-in page: the link to the intro video. */
+.intro-link { margin: -8px 0 20px; }
+.intro-link a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+.intro-link a:hover { text-decoration: underline; }
+.intro-play { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 11px; padding-left: 2px; }

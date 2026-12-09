@@ -526,5 +526,6 @@ window.HebrewClass.text.ru = {
   "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Эта почта уже сохранена для другого имени. Если это ты, выйди и войди под тем именем.",
   "Your name already has a PIN.": "У твоего имени уже есть PIN-код.",
   "Type your email or a PIN, or press Not now.": "Введи почту или PIN-код, или нажми «Не сейчас».",
-  "Couldn't save it. Try again.": "Не удалось сохранить. Попробуй ещё раз."
+  "Couldn't save it. Try again.": "Не удалось сохранить. Попробуй ещё раз.",
+  "New here? Watch a 1-minute introduction": "Впервые здесь? Посмотри минутное видео о сайте"
 };

@@ -1428,6 +1428,10 @@
       el("h1", { text: t("Welcome to Hebrew Class") }),
       state.deletion.done ? el("p", { class: "notice good", role: "status", text: t("Your account was deleted, with everything saved with it.") }) : null,
       el("p", { class: "lede", text: t("Sign in with your name to see the lessons and keep track of your progress.") }),
+      // The intro video's own page (intro/), as the teacher asked.
+      el("p", { class: "intro-link" }, [
+        el("a", { href: "intro/" }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "▶" }), t("New here? Watch a 1-minute introduction")])
+      ]),
       el("form", {
         class: "card",
         onsubmit: function (e) {

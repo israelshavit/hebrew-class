@@ -523,7 +523,8 @@ window.HebrewClass.text.pt = {
   "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Este e-mail já está salvo com outro nome. Se for você, saia e entre de novo com esse nome.",
   "Your name already has a PIN.": "Seu nome já tem um PIN.",
   "Type your email or a PIN, or press Not now.": "Digite seu e-mail ou um PIN, ou toque em Agora não.",
-  "Couldn't save it. Try again.": "Não foi possível salvar. Tente de novo."
+  "Couldn't save it. Try again.": "Não foi possível salvar. Tente de novo.",
+  "New here? Watch a 1-minute introduction": "Primeira vez aqui? Veja uma apresentação de 1 minuto"
 };
 
 // How the texts above name the teacher: "o professor", as the teacher asked.

@@ -521,5 +521,6 @@ window.HebrewClass.text.es = {
   "This email is already saved for another name. If that's you, sign out and sign in with that name.": "Este correo ya está guardado con otro nombre. Si eres tú, sal y vuelve a entrar con ese nombre.",
   "Your name already has a PIN.": "Tu nombre ya tiene un PIN.",
   "Type your email or a PIN, or press Not now.": "Escribe tu correo o un PIN, o toca Ahora no.",
-  "Couldn't save it. Try again.": "No se pudo guardar. Inténtalo de nuevo."
+  "Couldn't save it. Try again.": "No se pudo guardar. Inténtalo de nuevo.",
+  "New here? Watch a 1-minute introduction": "¿Primera vez aquí? Mira una introducción de 1 minuto"
 };

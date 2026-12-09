@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hebrew Class · Introduction</title>
+  <meta name="description" content="A short video about Hebrew Class: lessons, quizzes and the Word of the day, free on your phone or computer.">
+  <!-- The intro video, with a real "Add to home screen" button over the one drawn at its end.
+       The manifest makes Chrome offer to install the site here too; the icon then opens the site, not this page.
+       https://hebrew.shavit.com.au/intro/#add opens it on the button (the video's QR code). -->
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e4e8c">
+  <meta property="og:title" content="Hebrew Class">
+  <meta property="og:description" content="Learn Hebrew with your teacher, one week at a time. Free, on your phone or computer.">
+  <meta property="og:image" content="https://hebrew.shavit.com.au/intro/poster.jpg">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #143462; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+    /* The video as large as fits, always 9:16, so the button over it stays on the drawn one. */
+    .stage { position: relative; width: min(100vw, 100vh * 9 / 16); width: min(100vw, 100dvh * 9 / 16); aspect-ratio: 9 / 16; }
+    video { display: block; width: 100%; height: 100%; background: #143462; }
+    /* Exactly over the button drawn in the video (from promo/layers/outro.json: 127,1195 826x153 of 1080x1920). */
+    .add { position: absolute; left: 11.76%; top: 62.26%; width: 76.48%; height: 7.97%; border: 0; border-radius: 999px;
+      background: transparent; cursor: pointer; padding: 0; color: transparent; font-size: 1px; -webkit-tap-highlight-color: transparent; }
+    .add:hover { background: rgba(255, 255, 255, .12); }
+    .add:active { background: rgba(26, 54, 93, .18); }
+    .add:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+    .add[hidden], .status[hidden] { display: none; }
+    /* Over the QR code, which is no use on the screen that shows it. */
+    .status { position: absolute; left: 8%; right: 8%; top: 72%; margin: 0; padding: 4.5% 5%; border-radius: 18px;
+      background: #fff; color: #1a365d; font-size: min(4.2vw, 2.4vh); line-height: 1.35; text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+    .status a { color: #2b6cb0; font-weight: 600; }
+    /* iPhone: a website can't add itself there, so the steps, over the QR code too. */
+    .ios { position: absolute; left: 6%; right: 6%; top: 71%; margin: 0; padding: 4% 5% 4.5%; border-radius: 18px;
+      background: #fff; color: #1a365d; font-size: min(3.9vw, 2.2vh); line-height: 1.35;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+    .ios[hidden] { display: none; }
+    .ios h2 { margin: 0 0 .4em; font-size: 1.15em; }
+    .ios ol { margin: 0; padding-left: 1.3em; }
+    .ios li { margin: .25em 0; }
+    .ios svg { width: 1.15em; height: 1.15em; vertical-align: -.2em; color: #2b6cb0; }
+    .ios .close { position: absolute; top: 2%; right: 2%; width: 2.2em; height: 2.2em; border: 0; border-radius: 50%;
+      background: transparent; color: #4a5568; font-size: 1em; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <video id="video" src="intro.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    <button class="add" id="add" type="button" hidden>Add to home screen</button>
+    <p class="status" id="status" role="status" hidden></p>
+    <section class="ios" id="ios" role="dialog" aria-labelledby="ios-title" hidden>
+      <button class="close" id="ios-close" type="button" aria-label="Close">✕</button>
+      <h2 id="ios-title">Add it to your iPhone</h2>
+      <ol>
+        <li>Tap the Share button
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6v11h12V10h-2"/></svg>
+          at the bottom (in some browsers it's under •••).</li>
+        <li>Choose <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>.</li>
+      </ol>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var BUTTON_FROM = 60.4; // seconds into the video when the drawn button has settled (video.py: BUTTON_AT + BUTTON_IN)
+      var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      // Opened from an icon added on this page (an iPhone keeps the page it was added from): the site itself.
+      if (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) {
+        location.replace("../");
+        return;
+      }
+      var ios = document.getElementById("ios");
+      document.getElementById("ios-close").addEventListener("click", function () { ios.hidden = true; add.focus(); });
+      var video = document.getElementById("video");
+      var add = document.getElementById("add");
+      var status = document.getElementById("status");
+      var offer = null; // Chrome's install offer, usable once
+
+      // Opened from the QR code: straight to the end card, with the button.
+      if (location.hash === "#add") {
+        video.poster = "end.jpg";
+        add.hidden = false;
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault(); // offered only through the button
+        offer = e;
+      });
+      window.addEventListener("appinstalled", done);
+
+      function showButton() {
+        add.hidden = !(video.currentTime >= BUTTON_FROM || video.ended || (location.hash === "#add" && video.paused && video.currentTime === 0));
+      }
+      video.addEventListener("timeupdate", showButton);
+      video.addEventListener("ended", showButton);
+      video.addEventListener("play", function () { status.hidden = true; ios.hidden = true; showButton(); });
+      video.addEventListener("seeked", showButton);
+
+      function say(parts) {
+        status.textContent = "";
+        parts.forEach(function (p) {
+          if (typeof p === "string") status.appendChild(document.createTextNode(p));
+          else {
+            var a = document.createElement("a");
+            a.href = p.href;
+            a.textContent = p.text;
+            status.appendChild(a);
+          }
+        });
+        status.hidden = false;
+      }
+
+      function done() {
+        offer = null;
+        say(["Done! Look for the Hebrew Class icon on your home screen. ", { href: "../", text: "Open Hebrew Class" }]);
+      }
+
+      add.addEventListener("click", function () {
+        if (!offer && apple) {
+          status.hidden = true;
+          ios.hidden = false;
+          return;
+        }
+        if (!offer) {
+          // Another browser, or the offer already used: the site's own page says how.
+          location.href = "../#/study/icon";
+          return;
+        }
+        var o = offer;
+        offer = null;
+        o.prompt();
+        o.userChoice.then(function (choice) {
+          if (choice.outcome === "accepted") done();
+          else say(["No problem. You can add it any time, or ", { href: "../", text: "open Hebrew Class" }, " in the browser."]);
+        }, function () { location.href = "../#/study/icon"; });
+      });
+    })();
+  </script>
+</body>
+</html>
