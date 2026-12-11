@@ -37,9 +37,10 @@
     showTr: readSetting("hebrewClass.transliteration", "1") !== "0", // transliteration on the quiz answers
     student: signedInStudent,          // { name, token } once signed in; token is empty without a PIN
     studentName: signedInStudent ? signedInStudent.name : "",
-    // forgot: the "Forgot your PIN?" steps while open; choose: choosing a PIN after a temporary one
+    // forgot: the "Forgot your PIN?" steps while open; choose: choosing a PIN after a temporary one;
+    // intro: the intro video, shown on the sign-in page in the app
     // name, email: what's typed in the sign-in form, kept in memory only
-    auth: { busy: false, error: "", forgot: null, choose: null, name: "", email: "" },
+    auth: { busy: false, error: "", forgot: null, choose: null, intro: false, name: "", email: "" },
     quiz: null,       // the quiz being taken; null shows the list of quizzes
     quizDone: {},     // best score per "lessonId|quiz number" since the page was opened
     cards: null,
@@ -1417,6 +1418,12 @@
     var teacher = state.teacher;
     if (auth.forgot) return renderForgotPin();
     if (auth.choose) return renderChoosePin();
+    if (auth.intro) {
+      return el("section", { class: "signin" }, [
+        el("button", { class: "btn", type: "button", text: t("Back to sign in"), onclick: function () { auth.intro = false; render(); } }),
+        renderIntroVideo()
+      ]);
+    }
     // Empty unless typed since the page opened, so the last person's name never shows.
     var nameInput = el("input", { type: "text", id: "signin-name", required: true, maxlength: "60", autocomplete: "name", value: auth.name,
       oninput: function (e) { auth.name = e.target.value; } });
@@ -1431,7 +1438,14 @@
       el("p", { class: "lede", text: t("Sign in with your name to see the lessons and keep track of your progress.") }),
       // The intro video's own page (intro/), as the teacher asked.
       el("p", { class: "intro-link" }, [
-        el("a", { href: "intro/" }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "▶" }), t("New here? Watch a 1-minute introduction")])
+        // In the app (or from the home-screen icon) the intro page would send it straight back
+        // here, so the video plays on this page instead.
+        el("a", { href: "intro/", onclick: function (e) {
+          if (!runningAsApp()) return;
+          e.preventDefault();
+          auth.intro = true;
+          render();
+        } }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "▶" }), t("New here? Watch a 1-minute introduction")])
       ]),
       el("form", {
         class: "card",
