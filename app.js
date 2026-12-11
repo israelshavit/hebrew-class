@@ -74,6 +74,7 @@
       activityKind: "all",     // the Recent activity filter
       activityOpen: null,      // the Recent activity number whose names are listed
       activityShown: ACTIVITY_PAGE,
+      countryOpen: null,       // the Where students are country whose names are listed
       loading: false,
       error: "",
       updatedAt: null,
@@ -6220,27 +6221,40 @@
     return wrap;
   }
 
-  // How many students are in each country, most first. Hidden until the
-  // Google script saves countries.
+  // How many students are in each country, most first; clicking a country
+  // lists its students. Hidden until the Google script saves countries.
   function renderCountriesCard(t) {
-    var counts = {};
+    var names = {};
     var codes = {};
     var unknown = 0;
     t.students.forEach(function (s) {
       if (s.country) {
-        counts[s.country] = (counts[s.country] || 0) + 1;
+        (names[s.country] = names[s.country] || []).push(String(s.name).trim());
         if (s.countryCode) codes[s.country] = s.countryCode;
       } else unknown += 1;
     });
-    var countries = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    var countries = Object.keys(names).sort(function (a, b) { return names[b].length - names[a].length || a.localeCompare(b); });
     if (!countries.length) return null;
     return el("div", { class: "card dash-card" }, [
       el("h2", { text: "Where students are" }),
-      el("p", { class: "hint", text: "From each student's device time zone, saved when they sign in or next open the site." + (unknown ? " Not known yet: " + unknown + (unknown === 1 ? " student." : " students.") : "") }),
-      el("ul", { class: "country-list" }, countries.map(function (country) {
+      el("p", { class: "hint", text: "From each student's device time zone, saved when they sign in or next open the site." + (unknown ? " Not known yet: " + unknown + (unknown === 1 ? " student." : " students.") : "") + " Click a country to see who is there." }),
+      el("ul", { class: "country-list" }, countries.map(function (country, i) {
+        var open = t.countryOpen === country;
+        var listId = "country-names-" + i;
         return el("li", null, [
-          el("span", null, [flagIcon(codes[country]), country]),
-          el("span", { class: "country-count", text: String(counts[country]) })
+          el("button", {
+            type: "button",
+            class: "country-row",
+            "aria-expanded": open ? "true" : "false",
+            "aria-controls": open ? listId : null,
+            onclick: function () { t.countryOpen = open ? null : country; render(); }
+          }, [
+            el("span", null, [flagIcon(codes[country]), country]),
+            el("span", { class: "country-count", text: String(names[country].length) })
+          ]),
+          open ? el("ul", { class: "name-list country-names", id: listId }, names[country].sort(function (a, b) { return a.localeCompare(b); }).map(function (name) {
+            return el("li", { text: name });
+          })) : null
         ]);
       }))
     ]);
