@@ -527,7 +527,10 @@ window.HebrewClass.text.fr = {
   "Your name already has a PIN.": "Ton nom a déjà un code PIN.",
   "Type your email or a PIN, or press Not now.": "Écris ton e-mail ou un code PIN, ou appuie sur Pas maintenant.",
   "Couldn't save it. Try again.": "Impossible d'enregistrer. Réessaie.",
-  "New here? Watch a 1-minute introduction": "Première visite ? Regarde une présentation d'une minute"
+  "New here? Watch a 1-minute introduction": "Première visite ? Regarde une présentation d'une minute",
+  "Intro video": "Vidéo de présentation",
+  "What Hebrew Class offers": "Ce que propose le Cours d'hébreu",
+  "Add Hebrew Class to your home screen": "Ajoute le Cours d'hébreu à ton écran d'accueil"
 };
 
 // How the texts above name the teacher: "le professeur", as the teacher asked.

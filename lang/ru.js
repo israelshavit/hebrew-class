@@ -530,5 +530,8 @@ window.HebrewClass.text.ru = {
   "Your name already has a PIN.": "У твоего имени уже есть PIN-код.",
   "Type your email or a PIN, or press Not now.": "Введи почту или PIN-код, или нажми «Не сейчас».",
   "Couldn't save it. Try again.": "Не удалось сохранить. Попробуй ещё раз.",
-  "New here? Watch a 1-minute introduction": "Впервые здесь? Посмотри минутное видео о сайте"
+  "New here? Watch a 1-minute introduction": "Впервые здесь? Посмотри минутное видео о сайте",
+  "Intro video": "Видео о сайте",
+  "What Hebrew Class offers": "Что есть в Курсе иврита",
+  "Add Hebrew Class to your home screen": "Добавь Курс иврита на главный экран"
 };

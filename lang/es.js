@@ -525,5 +525,8 @@ window.HebrewClass.text.es = {
   "Your name already has a PIN.": "Tu nombre ya tiene un PIN.",
   "Type your email or a PIN, or press Not now.": "Escribe tu correo o un PIN, o toca Ahora no.",
   "Couldn't save it. Try again.": "No se pudo guardar. Inténtalo de nuevo.",
-  "New here? Watch a 1-minute introduction": "¿Primera vez aquí? Mira una introducción de 1 minuto"
+  "New here? Watch a 1-minute introduction": "¿Primera vez aquí? Mira una introducción de 1 minuto",
+  "Intro video": "Video de presentación",
+  "What Hebrew Class offers": "Lo que ofrece Clase de hebreo",
+  "Add Hebrew Class to your home screen": "Agrega Clase de hebreo a tu pantalla de inicio"
 };

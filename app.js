@@ -672,7 +672,7 @@
   function parseHash() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
     if (parts[0] === "teacher") return { view: "teacher" };
-    if (parts[0] === "study") return { view: "study", tab: parts[1] === "say" || parts[1] === "icon" ? parts[1] : "word" };
+    if (parts[0] === "study") return { view: "study", tab: ["say", "icon", "intro"].indexOf(parts[1]) >= 0 ? parts[1] : "word" };
     if (parts[0] === "suggestions") return { view: "suggestions" };
     if (parts[0] === "progress") return { view: "progress" };
     if (parts[0] === "share") return { view: "share" };
@@ -2053,6 +2053,23 @@
     ]);
   }
 
+  // The intro video (intro/), played here, as the teacher asked: the intro page
+  // itself sends the home-screen icon straight back to the site.
+  function renderIntroVideo() {
+    // Cloudflare (hebrew.shavit.com.au) sends the whole video when a part is asked for, so an
+    // iPhone won't play it; GitHub Pages sends parts (as on the intro page).
+    var src = location.hostname === "hebrew.shavit.com.au"
+      ? "https://israelshavit.github.io/hebrew-class/intro/intro.mp4" : "intro/intro.mp4";
+    return el("div", { class: "no-print" }, [
+      el("h2", { text: t("What Hebrew Class offers") }),
+      el("video", { class: "intro-video", src: src, poster: "intro/poster.jpg", controls: "", playsinline: "", preload: "metadata" }),
+      // The video ends on an Add to home screen button, which can't be pressed in a video.
+      runningAsApp() ? null : el("p", { class: "intro-video-add" }, [
+        el("a", { href: "#/study/icon", text: t("Add Hebrew Class to your home screen") })
+      ])
+    ]);
+  }
+
   function renderNotFound() {
     return el("section", null, [
       el("a", { class: "back", href: "#/", text: t("← All lessons") }),
@@ -2103,6 +2120,7 @@
       lesson ? item("resources", lessonUrl(lesson, "resources"), t("Resources")) : null,
       item("suggestions", "#/suggestions", t("Suggestions")),
       runningAsApp() ? null : item("icon", "#/study/icon", t("Add to home screen")), // not once it's there
+      item("intro", "#/study/intro", t("Intro video")),
       quiz.menu, // the lesson lists open below all the buttons
       cards.menu
     ]);
@@ -3266,7 +3284,7 @@
       // No visible title: the menu sits at the top, so the word fits on a phone.
       el("h1", { class: "visually-hidden", text: t("Self study") }),
       studyNav(tab, null),
-      tab === "say" ? renderSay() : tab === "icon" ? renderHomeScreenIcon() : renderWordOfDay()
+      tab === "say" ? renderSay() : tab === "icon" ? renderHomeScreenIcon() : tab === "intro" ? renderIntroVideo() : renderWordOfDay()
     ]);
   }
 

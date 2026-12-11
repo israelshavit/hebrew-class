@@ -527,7 +527,10 @@ window.HebrewClass.text.pt = {
   "Your name already has a PIN.": "Seu nome já tem um PIN.",
   "Type your email or a PIN, or press Not now.": "Digite seu e-mail ou um PIN, ou toque em Agora não.",
   "Couldn't save it. Try again.": "Não foi possível salvar. Tente de novo.",
-  "New here? Watch a 1-minute introduction": "Primeira vez aqui? Veja uma apresentação de 1 minuto"
+  "New here? Watch a 1-minute introduction": "Primeira vez aqui? Veja uma apresentação de 1 minuto",
+  "Intro video": "Vídeo de apresentação",
+  "What Hebrew Class offers": "O que a Aula de hebraico oferece",
+  "Add Hebrew Class to your home screen": "Adicione a Aula de hebraico à sua tela inicial"
 };
 
 // How the texts above name the teacher: "o professor", as the teacher asked.
