@@ -1389,4 +1389,8 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .google-or { color: var(--muted); margin: 12px 0 0; font-size: 0.95rem; }
 .google-hint { margin: 0 0 16px; }
 .google-names { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.google-wait { text-align: center; padding-top: 25vh; }
+.google-wait h1 { color: var(--muted); font-weight: 600; }
+.google-wait h1::before { content: ""; display: block; width: 36px; height: 36px; margin: 0 auto 16px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: google-spin .9s linear infinite; }
+@keyframes google-spin { to { transform: rotate(360deg); } }
 .google-names .google-back { margin-top: 8px; align-self: flex-start; }

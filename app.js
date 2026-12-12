@@ -1039,9 +1039,11 @@
   function sendGoogleSignIn(link) {
     var auth = state.auth;
     auth.busy = true;
+    auth.viaGoogle = true; // a plain "Signing in…" page meanwhile, not the name form
     render();
     callBackend({ action: "googleSignIn", credential: link.credential, name: link.name || "", pin: link.pin || "", ref: pendingInvite() }).then(function (res) {
       auth.busy = false;
+      auth.viaGoogle = false;
       if (res && res.ok) {
         auth.google = null;
         auth.error = "";
@@ -1072,11 +1074,19 @@
       render();
     }, function () {
       auth.busy = false;
+      auth.viaGoogle = false;
       var text = t("Couldn't reach the class service. Check your connection and try again.");
       if (auth.google) auth.google.error = text;
       else auth.error = text;
       render();
     });
+  }
+
+  // While the script checks a Google sign-in.
+  function renderGoogleWait() {
+    return el("section", { class: "signin google-wait", "aria-busy": "true" }, [
+      el("h1", { text: t("Signing in…") })
+    ]);
   }
 
   // First Google sign-in: which name is theirs.
@@ -1623,6 +1633,7 @@
     if (auth.forgot) return renderForgotPin();
     if (auth.choose) return renderChoosePin();
     if (auth.google) return renderGoogleName();
+    if (auth.busy && auth.viaGoogle) return renderGoogleWait();
     if (auth.intro) {
       return el("section", { class: "signin" }, [
         el("button", { class: "btn", type: "button", text: t("Back to sign in"), onclick: function () { auth.intro = false; render(); } }),
