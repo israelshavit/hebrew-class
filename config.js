@@ -8,6 +8,11 @@ window.HebrewClass.config = {
   // requests (Google Play asks for one). Empty: the page says to ask the teacher.
   contactEmail: "admin.hebrewclass@gmail.com",
 
+  // "Continue with Google" on the sign-in page: the Web client ID from the
+  // teacher's Google Cloud project (not a secret; the same one goes on the
+  // GOOGLE_CLIENT_ID line of results-sheet/Code.gs). Empty: no Google button.
+  googleClientId: "916911478243-mo96vf48rurrnaimfbj49ll50qn6ht96.apps.googleusercontent.com",
+
   // Web app URL of the Google Apps Script that keeps the class's data in your
   // Google Sheet (see README.md). Leave empty and nothing is sent.
   resultsUrl: "https://script.google.com/macros/s/AKfycbzaGXspky8Je5eLj3mxZx1URyls4IabTJYZLiuJhJwCJyOR0pvvKY6X1NadTIApgMNK/exec",

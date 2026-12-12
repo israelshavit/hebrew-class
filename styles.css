@@ -1356,6 +1356,7 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .delete-account summary { cursor: pointer; font-size: .9rem; }
 .delete-account[open] { color: var(--text); }
 .delete-account form { margin-top: 8px; max-width: 320px; }
+.delete-account .delete-or { margin: 20px 0 8px; }
 .privacy-card { margin: 16px 0; }
 .privacy-card h2 { margin: 0 0 8px; font-size: 1.1rem; }
 .privacy-card ul { margin: 0; padding-left: 20px; }
@@ -1381,3 +1382,11 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .intro-link a:hover { text-decoration: underline; }
 .intro-play { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
   background: var(--accent); color: #fff; font-size: 11px; padding-left: 2px; }
+
+/* Sign-in page: Continue with Google, above the name and PIN form. */
+.google-signin { display: flex; flex-direction: column; align-items: center; margin: 0 0 16px; }
+.google-button { min-height: 44px; display: flex; justify-content: center; }
+.google-or { color: var(--muted); margin: 12px 0 0; font-size: 0.95rem; }
+.google-hint { margin: 0 0 16px; }
+.google-names { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.google-names .google-back { margin-top: 8px; align-self: flex-start; }

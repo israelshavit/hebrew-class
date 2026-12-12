@@ -40,7 +40,7 @@
     // forgot: the "Forgot your PIN?" steps while open; choose: choosing a PIN after a temporary one;
     // intro: the intro video, shown on the sign-in page in the app
     // name, email: what's typed in the sign-in form, kept in memory only
-    auth: { busy: false, error: "", forgot: null, choose: null, intro: false, name: "", email: "" },
+    auth: { busy: false, error: "", forgot: null, choose: null, intro: false, name: "", email: "", google: null },
     quiz: null,       // the quiz being taken; null shows the list of quizzes
     quizDone: {},     // best score per "lessonId|quiz number" since the page was opened
     cards: null,
@@ -932,6 +932,207 @@
     });
   }
 
+  /* ---------- Sign in with Google ----------
+     As the teacher asked: "Continue with Google" above the name and PIN form,
+     when config.googleClientId is set. Google's own button (its script loads
+     only on the sign-in page) gives an ID token; the Google script checks it
+     and signs in the name with that email. With no name for it yet, the
+     student says which name they use in class (and its PIN, if it has one),
+     and that name gets the Google email. Google blocks its sign-in inside
+     WhatsApp's, Facebook's and Instagram's own browsers, so there the button
+     is replaced by a hint to open the page in Chrome or Safari. An older
+     script answers "bad-request": then the button goes away. */
+
+  var GOOGLE_SCRIPT = "https://accounts.google.com/gsi/client";
+  var google = { box: null, lang: "", deleteBox: null, deleteLang: "", loading: false, ready: false, waiting: [], off: false };
+
+  function googleReady() {
+    return !!(config.googleClientId && config.resultsUrl && !google.off && /^https?:$/.test(location.protocol));
+  }
+
+  function inAppBrowser() {
+    return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|; wv\)/.test(navigator.userAgent);
+  }
+
+  // Google's button, drawn once into a box that each render puts back on the page.
+  function renderGoogleButton() {
+    if (!googleReady()) return null;
+    if (inAppBrowser()) {
+      return el("p", { class: "notice google-hint", text: t("To sign in with Google, open this page in Chrome or Safari.") });
+    }
+    if (!google.box) google.box = el("div", { class: "google-button" });
+    if (google.lang !== uiLang) {
+      google.lang = uiLang;
+      google.box.textContent = "";
+      drawGoogleButton();
+    }
+    return el("div", { class: "google-signin" }, [
+      google.box,
+      el("p", { class: "google-or", text: t("or sign in with your name") })
+    ]);
+  }
+
+  function drawGoogleButton() {
+    drawGoogleInto(google.box);
+  }
+
+  function drawGoogleInto(box) {
+    withGoogle(function (id) {
+      id.renderButton(box, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: uiLang, width: 280 });
+    });
+  }
+
+  // Loads Google's script once and sets it up, then calls then(google.accounts.id).
+  function withGoogle(then) {
+    var id = window.google && window.google.accounts && window.google.accounts.id;
+    if (id) {
+      if (!google.ready) {
+        id.initialize({ client_id: config.googleClientId, callback: onGoogleAnyCredential, ux_mode: "popup", cancel_on_tap_outside: true });
+        google.ready = true;
+      }
+      then(id);
+      return;
+    }
+    google.waiting.push(then);
+    if (google.loading) return;
+    google.loading = true;
+    var script = document.createElement("script");
+    script.src = GOOGLE_SCRIPT;
+    script.async = true;
+    script.onload = function () {
+      google.loading = false;
+      var waiting = google.waiting;
+      google.waiting = [];
+      waiting.forEach(withGoogle);
+    };
+    script.onerror = function () { // offline: tried again at the next render
+      google.loading = false;
+      google.waiting = [];
+      google.lang = "";
+      google.deleteLang = "";
+    };
+    document.head.appendChild(script);
+  }
+
+  // Google has one answer for the whole page: signed in, it can only be the
+  // Delete my account button on My progress.
+  function onGoogleAnyCredential(response) {
+    if (state.student) onDeleteCredential(response);
+    else onGoogleCredential(response);
+  }
+
+  var GOOGLE_ERRORS = {
+    "google-failed": "Google sign-in didn't work. Try again, or sign in with your name.",
+    "pin-needed": "This name has a PIN. Type it to connect your Google account.",
+    "wrong-pin": "That PIN isn't right. Try again.",
+    "choose-pin": "Your name has a temporary PIN. Sign in with your name and PIN once, then Google sign-in will work."
+  };
+
+  function onGoogleCredential(response) {
+    var auth = state.auth;
+    auth.error = "";
+    auth.google = null;
+    sendGoogleSignIn({ credential: response && response.credential || "" });
+  }
+
+  // link: { credential, name, pin } once the student said which name is theirs.
+  function sendGoogleSignIn(link) {
+    var auth = state.auth;
+    auth.busy = true;
+    render();
+    callBackend({ action: "googleSignIn", credential: link.credential, name: link.name || "", pin: link.pin || "", ref: pendingInvite() }).then(function (res) {
+      auth.busy = false;
+      if (res && res.ok) {
+        auth.google = null;
+        auth.error = "";
+        removeSetting(INVITE_KEY);
+        setStudent(res.name, res.token);
+        if (res.email) {
+          live.email = res.email; // ready for joining the live class
+          writeSetting("hebrewClass.liveEmail", res.email);
+        }
+        loadForRoute();
+        sendPlace();
+        countVisitDay();
+      } else if (res && res.error === "google-name") {
+        auth.google = { credential: link.credential, name: res.suggest || "", error: "" };
+      } else if (res && res.error === "google-choose" && res.names && res.names.length) {
+        auth.google = { credential: link.credential, names: res.names, error: "" };
+      } else if (res && res.error === "bad-request") {
+        google.off = true; // the script doesn't do Google sign-in yet
+        auth.google = null;
+        auth.error = t("Google sign-in isn't available yet. Sign in with your name.");
+      } else {
+        var error = res && res.error;
+        var text = GOOGLE_ERRORS[error] || SIGN_IN_ERRORS[error] || "Couldn't sign you in. Try again.";
+        if (auth.google) auth.google.error = t(text);
+        else auth.error = t(text);
+      }
+      render();
+    }, function () {
+      auth.busy = false;
+      var text = t("Couldn't reach the class service. Check your connection and try again.");
+      if (auth.google) auth.google.error = text;
+      else auth.error = text;
+      render();
+    });
+  }
+
+  // First Google sign-in: which name is theirs.
+  function renderGoogleName() {
+    var auth = state.auth;
+    var g = auth.google;
+    if (g.names) return renderGoogleChoose(g);
+    var nameInput = el("input", { type: "text", id: "google-name", required: true, maxlength: "60", autocomplete: "name", value: g.name,
+      oninput: function (e) { g.name = e.target.value; } });
+    var pinInput = el("input", { type: "password", id: "google-pin", inputmode: "numeric", pattern: "[0-9]{4,8}", maxlength: "8", autocomplete: "off", title: t("4 to 8 digits") });
+    return el("section", { class: "signin" }, [
+      el("h1", { text: t("Which name do you use in class?") }),
+      el("p", { class: "lede", text: t("This is your first time with Google. If you've signed in before, type the same name, so your progress comes with you. New here? Choose the name your teacher will see.") }),
+      el("form", { class: "card", onsubmit: function (e) {
+        e.preventDefault();
+        var name = nameInput.value.trim().replace(/\s+/g, " ");
+        if (!name || auth.busy) return;
+        g.name = name;
+        g.error = "";
+        sendGoogleSignIn({ credential: g.credential, name: name, pin: pinInput.value.trim() });
+      } }, [
+        el("div", { class: "field" }, [
+          el("label", { for: "google-name", text: t("Your name") }),
+          nameInput
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { for: "google-pin", text: t("PIN (only if your name has one)") }),
+          pinInput,
+          el("span", { class: "field-hint", text: t("Next time, Continue with Google is all you need.") })
+        ]),
+        g.error ? el("p", { class: "notice error", role: "alert", text: g.error }) : null,
+        el("div", { class: "actions" }, [
+          el("button", { class: "btn primary", type: "submit", disabled: auth.busy, text: auth.busy ? t("Signing in…") : t("Continue") }),
+          el("button", { class: "btn", type: "button", text: t("Back to sign in"), onclick: function () { auth.google = null; render(); } })
+        ])
+      ])
+    ]);
+  }
+
+  // The Google email is on more than one name (older sign-ins): which one now.
+  function renderGoogleChoose(g) {
+    var auth = state.auth;
+    return el("section", { class: "signin" }, [
+      el("h1", { text: t("Which name do you want to use?") }),
+      el("p", { class: "lede", text: t("Your Google email is saved on more than one name. Choose the one to sign in with.") }),
+      el("div", { class: "card google-names" }, g.names.map(function (name) {
+        return el("button", { class: "btn", type: "button", disabled: auth.busy, translate: "no", text: name, onclick: function () {
+          g.error = "";
+          sendGoogleSignIn({ credential: g.credential, name: name });
+        } });
+      }).concat([
+        g.error ? el("p", { class: "notice error", role: "alert", text: g.error }) : null,
+        el("button", { class: "btn google-back", type: "button", text: t("Back to sign in"), onclick: function () { auth.google = null; render(); } })
+      ]))
+    ]);
+  }
+
   /* ---------- Reminder to add an email or a PIN ----------
      As the teacher asked: a student who signed in without an email or a PIN
      sees, from the REMIND_FROM_DAY-th day they use the site on this browser, a
@@ -1418,6 +1619,7 @@
     var teacher = state.teacher;
     if (auth.forgot) return renderForgotPin();
     if (auth.choose) return renderChoosePin();
+    if (auth.google) return renderGoogleName();
     if (auth.intro) {
       return el("section", { class: "signin" }, [
         el("button", { class: "btn", type: "button", text: t("Back to sign in"), onclick: function () { auth.intro = false; render(); } }),
@@ -1447,6 +1649,7 @@
           render();
         } }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "▶" }), t("New here? Watch a 1-minute introduction")])
       ]),
+      renderGoogleButton(),
       el("form", {
         class: "card",
         onsubmit: function (e) {
@@ -4128,14 +4331,39 @@
   /* ---------- Deleting an account ----------
      Google Play asks that people can delete their account in the app. The
      student types their PIN again, and the script deletes their name and
-     everything saved with it. A name without a PIN can't be deleted (anyone
-     could type it): they sign in again with a PIN first. */
+     everything saved with it. A name without a PIN (anyone could type it)
+     confirms with Google instead, and a name with one may too (a forgotten
+     PIN): the script deletes it only for the Google account whose email is
+     saved on the name. Without Google set up, they
+     sign in again with a PIN first. */
 
   var DELETE_ERRORS = {
     "wrong-pin": "That PIN isn't right. Try again.",
     "too-many-tries": "Too many wrong PINs. Wait 10 minutes and try again.",
-    "no-pin": "Your name has no PIN of your own yet. Sign out, sign in again with a PIN of your choice, then come back here."
+    "no-pin": "Your name has no PIN of your own yet. Sign out, sign in again with a PIN of your choice, then come back here.",
+    "google-failed": "Google sign-in didn't work. Try again.",
+    "google-other": "That Google account isn't the one saved on your name. Try another, or sign out, sign in again with a PIN of your choice, then come back here.",
+    "google-old": "Deleting with Google isn't available yet. Sign out, sign in again with a PIN of your choice, then come back here."
   };
+
+  // Google's button for a name without a PIN, or null where Google can't be used.
+  function renderDeleteGoogle() {
+    if (!googleReady() || inAppBrowser()) return null;
+    if (!google.deleteBox) google.deleteBox = el("div", { class: "google-button" });
+    if (google.deleteLang !== uiLang) {
+      google.deleteLang = uiLang;
+      google.deleteBox.textContent = "";
+      drawGoogleInto(google.deleteBox);
+    }
+    return google.deleteBox;
+  }
+
+  function onDeleteCredential(response) {
+    var credential = response && response.credential || "";
+    if (!credential || state.deletion.busy) return;
+    if (!window.confirm(t("Delete your account and everything saved with it? This can't be undone."))) return;
+    deleteAccount({ credential: credential });
+  }
 
   function renderDeleteAccount() {
     var del = state.deletion;
@@ -4148,13 +4376,21 @@
           var pin = pinInput.value.trim();
           if (!pin || del.busy) return;
           if (!window.confirm(t("Delete your account and everything saved with it? This can't be undone."))) return;
-          deleteAccount(pin);
+          deleteAccount({ pin: pin });
         }
       }, [
         el("div", { class: "field" }, [el("label", { for: "delete-pin", text: t("Your PIN") }), pinInput]),
         del.error ? el("p", { class: "notice error", role: "alert", text: del.error }) : null,
         el("button", { class: "btn danger", type: "submit", disabled: del.busy, text: del.busy ? t("Deleting…") : t("Delete my account") })
       ])
+    ].concat(renderDeleteGoogle() && !del.busy ? [
+      el("p", { class: "delete-or", text: t("Or confirm it's you with the Google account saved on your name:") }),
+      renderDeleteGoogle()
+    ] : []) : renderDeleteGoogle() ? [
+      el("p", { text: t("This deletes your name, your PIN, your email, your quiz scores, your Word of the day practice, your suggestions and your class attendance. It can't be undone.") }),
+      el("p", { text: t("Your name has no PIN, so confirm it's you with the Google account saved on your name.") }),
+      del.error ? el("p", { class: "notice error", role: "alert", text: del.error }) : null,
+      del.busy ? el("p", { class: "hint", text: t("Deleting…") }) : renderDeleteGoogle()
     ] : [
       el("p", { text: t(DELETE_ERRORS["no-pin"]) })
     ];
@@ -4170,7 +4406,7 @@
      (https://israelshavit.github.io/hebrew-class/#/privacy). Keep it true to what
      the site and results-sheet/Code.gs do, and change PRIVACY_UPDATED with it. */
 
-  var PRIVACY_UPDATED = "2026-12-04";
+  var PRIVACY_UPDATED = "2026-12-12";
 
   function renderPrivacy() {
     function section(title, items) {
@@ -4187,6 +4423,7 @@
       section("What is saved", [
         "The name you sign in with, and your PIN if you choose one. The PIN is kept only in a scrambled form that can't be turned back into the PIN.",
         "Your email, if you give one: to send you a code when you forget your PIN, and to see who joined a live class.",
+        "If you continue with Google, Google tells the site your email address and first name. The site keeps only the email, as if you had typed it, and sees nothing else from your Google account.",
         "Your country and time zone, from your device's clock setting (not your exact location).",
         "Your quiz scores and the phrases you missed, the Words of the day you practised, the suggestions you send, when you signed in, and which live classes you joined.",
         "Who invited you, if you joined through a classmate's link."
@@ -4211,15 +4448,18 @@
     ]);
   }
 
-  function deleteAccount(pin) {
+  // proof: { pin } or { credential } (Google, for a name without a PIN).
+  function deleteAccount(proof) {
     var del = state.deletion;
     del.busy = true;
     del.error = "";
     render();
-    callBackend(asStudent({ action: "deleteAccount", pin: pin })).then(function (res) {
+    callBackend(asStudent({ action: "deleteAccount", pin: proof.pin || "", credential: proof.credential || "" })).then(function (res) {
       if (res && res.ok) {
         signOut();
         del.done = true;
+      } else if (proof.credential && res && res.error === "wrong-pin") {
+        del.error = t(DELETE_ERRORS["google-old"]); // an older script, which wants a PIN
       } else {
         del.error = res && DELETE_ERRORS[res.error] ? t(DELETE_ERRORS[res.error]) : backendMessage(res, "Couldn't delete your account. Try again.");
       }
