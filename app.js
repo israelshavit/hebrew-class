@@ -1023,7 +1023,7 @@
 
   var GOOGLE_ERRORS = {
     "google-failed": "Google sign-in didn't work. Try again, or sign in with your name.",
-    "pin-needed": "This name has a PIN. Type it to connect your Google account.",
+    "pin-needed": "This name has a PIN. Type it once, so we know the name is yours.",
     "wrong-pin": "That PIN isn't right. Try again.",
     "choose-pin": "Your name has a temporary PIN. Sign in with your name and PIN once, then Google sign-in will work."
   };
@@ -1065,6 +1065,7 @@
       } else {
         var error = res && res.error;
         var text = GOOGLE_ERRORS[error] || SIGN_IN_ERRORS[error] || "Couldn't sign you in. Try again.";
+        if (auth.google && (error === "pin-needed" || error === "wrong-pin")) auth.google.askPin = true; // the PIN field shows only now
         if (auth.google) auth.google.error = t(text);
         else auth.error = t(text);
       }
@@ -1095,17 +1096,19 @@
         if (!name || auth.busy) return;
         g.name = name;
         g.error = "";
-        sendGoogleSignIn({ credential: g.credential, name: name, pin: pinInput.value.trim() });
+        sendGoogleSignIn({ credential: g.credential, name: name, pin: g.askPin ? pinInput.value.trim() : "" });
       } }, [
         el("div", { class: "field" }, [
           el("label", { for: "google-name", text: t("Your name") }),
-          nameInput
+          nameInput,
+          g.askPin ? null : el("span", { class: "field-hint", text: t("Next time, Continue with Google is all you need.") })
         ]),
-        el("div", { class: "field" }, [
-          el("label", { for: "google-pin", text: t("PIN (only if your name has one)") }),
+        // Only for a name that has a PIN: it shows the name is theirs, once.
+        g.askPin ? el("div", { class: "field" }, [
+          el("label", { for: "google-pin", text: t("Your PIN") }),
           pinInput,
           el("span", { class: "field-hint", text: t("Next time, Continue with Google is all you need.") })
-        ]),
+        ]) : null,
         g.error ? el("p", { class: "notice error", role: "alert", text: g.error }) : null,
         el("div", { class: "actions" }, [
           el("button", { class: "btn primary", type: "submit", disabled: auth.busy, text: auth.busy ? t("Signing in…") : t("Continue") }),
