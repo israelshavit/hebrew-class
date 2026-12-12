@@ -505,7 +505,9 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .home-icon-how > :last-child { margin-bottom: 0; }
 .home-icon-how .actions:first-child { margin-top: 8px; }
 .home-icon-steps { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; }
-.intro-video { display: block; height: min(75vh, 640px); max-width: 100%; aspect-ratio: 9 / 16;
+/* As wide as the page's column (the menus), as the teacher asked; narrower only when the
+   screen is too short to show the whole (tall) video. */
+.intro-video { display: block; width: min(100%, calc((100vh - 24px) * 9 / 16)); height: auto; aspect-ratio: 9 / 16;
   border-radius: var(--radius); background: #1e4e8c; }
 .intro-video-add { margin: 12px 0 0; }
 .home-icon-done { margin: 8px 0 0; font-weight: 600; color: var(--good); }
