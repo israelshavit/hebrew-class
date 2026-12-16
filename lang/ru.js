@@ -203,8 +203,7 @@ window.HebrewClass.text.ru = {
 
   // Quiz
   "Choose a quiz": "Выбери тест",
-  "One short quiz: multiple choice, then a matching round that counts as one question. Take it as often as you like.": "Один короткий тест: вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи его сколько угодно раз.",
-  "{n} short quizzes, each on different phrases: multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.": ["{n} короткий тест, каждый на другие фразы: вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз.", "{n} коротких теста, каждый на другие фразы: вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз.", "{n} коротких тестов, каждый на другие фразы: вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз."],
+  "{n} short quizzes, in two sets that mix the lesson's phrases differently. Each is multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.": ["{n} короткий тест в двух сериях: в каждой серии фразы урока перемешаны по-своему. Каждый тест — это вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз.", "{n} коротких теста в двух сериях: в каждой серии фразы урока перемешаны по-своему. Каждый тест — это вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз.", "{n} коротких тестов в двух сериях: в каждой серии фразы урока перемешаны по-своему. Каждый тест — это вопросы с вариантами ответа, а затем раунд на соответствие, который считается за один вопрос. Проходи их в любом порядке и сколько угодно раз."],
   "Your highest score is the one that counts for this lesson.": "За этот урок засчитывается твой лучший результат.",
   "Your highest score for this lesson:": "Твой лучший результат за этот урок:",
   "You're signed in as the teacher, so your scores won't be saved.": "Вход выполнен как преподаватель, поэтому результаты не сохраняются.",
@@ -234,11 +233,11 @@ window.HebrewClass.text.ru = {
   "Done": "Готово",
   "Try this one again": "Пройти этот тест ещё раз",
   "Back to the lesson sheet": "Назад к листу урока",
-  "Advanced Quiz": "Тест повышенной сложности",
-  "Advanced Quiz · Your score": "Тест повышенной сложности · Твой результат",
+  "Advanced Quiz {n}": "Тест повышенной сложности {n}",
+  "Advanced Quiz {n} · Your score": "Тест повышенной сложности {n} · Твой результат",
   "{n} timed questions": ["{n} вопрос на время", "{n} вопроса на время", "{n} вопросов на время"],
   "Worth {points}": "Можно получить: {points}",
-  "The Advanced Quiz is timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Тест повышенной сложности идёт на время, как игра на онлайн-уроке: вопросы в обе стороны (всего {n}), и за быстрые ответы дают больше баллов.",
+  "The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Тесты повышенной сложности идут на время, как игра на онлайн-уроке: вопросы в обе стороны (всего {n}), и за быстрые ответы дают больше баллов.",
 
   // Word of the day
   "There is no word of the day yet.": "Слова дня пока нет.",

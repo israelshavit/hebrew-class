@@ -200,8 +200,7 @@ window.HebrewClass.text.fr = {
 
   // Quiz
   "Choose a quiz": "Choisis un quiz",
-  "One short quiz: multiple choice, then a matching round that counts as one question. Take it as often as you like.": "Un quiz court : des questions à choix multiples, puis une manche d'association qui compte pour une question. Fais-le autant de fois que tu veux.",
-  "{n} short quizzes, each on different phrases: multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.": "{n} quiz courts, chacun sur des phrases différentes : des questions à choix multiples, puis une manche d'association qui compte pour une question. Fais-les dans l'ordre que tu veux, autant de fois que tu veux.",
+  "{n} short quizzes, in two sets that mix the lesson's phrases differently. Each is multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.": "{n} quiz courts, en deux séries qui mélangent les phrases de la leçon différemment. Chacun comporte des questions à choix multiples, puis une manche d'association qui compte pour une question. Fais-les dans l'ordre que tu veux, autant de fois que tu veux.",
   "Your highest score is the one that counts for this lesson.": "Pour cette leçon, c'est ton meilleur score qui compte.",
   "Your highest score for this lesson:": "Ton meilleur score pour cette leçon :",
   "You're signed in as the teacher, so your scores won't be saved.": "Tu es connecté(e) en tant que [professeur], tes scores ne seront donc pas enregistrés.",
@@ -231,11 +230,11 @@ window.HebrewClass.text.fr = {
   "Done": "Terminé",
   "Try this one again": "Refaire ce quiz",
   "Back to the lesson sheet": "Retour à la fiche de la leçon",
-  "Advanced Quiz": "Quiz avancé",
-  "Advanced Quiz · Your score": "Quiz avancé · Ton score",
+  "Advanced Quiz {n}": "Quiz avancé {n}",
+  "Advanced Quiz {n} · Your score": "Quiz avancé {n} · Ton score",
   "{n} timed questions": "{n} questions chronométrées",
   "Worth {points}": "Vaut {points}",
-  "The Advanced Quiz is timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Le quiz avancé est chronométré, comme le jeu du cours en direct : {n} questions dans les deux sens, et les réponses rapides rapportent plus de points.",
+  "The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Les quiz avancés sont chronométrés, comme le jeu du cours en direct : {n} questions dans les deux sens, et les réponses rapides rapportent plus de points.",
 
   // Word of the day
   "There is no word of the day yet.": "Il n'y a pas encore de mot du jour.",

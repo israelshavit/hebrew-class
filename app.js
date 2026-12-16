@@ -14,8 +14,10 @@
   var READABLE_FONT = 10;
   var MAX_PAGES = 3;
 
-  // Each lesson has up to QUIZ_COUNT short quizzes: CHOICES_PER_QUIZ
+  // Each lesson has QUIZ_SETS sets of up to QUIZ_COUNT short quizzes, each set
+  // followed by a timed Advanced Quiz. A short quiz is CHOICES_PER_QUIZ
   // multiple-choice questions, then one matching round that counts as one question.
+  var QUIZ_SETS = 2;
   var QUIZ_COUNT = 5;
   var CHOICES_PER_QUIZ = 4;
   var PAIRS_PER_QUIZ = 4;
@@ -2774,12 +2776,58 @@
 
   /* ---------- Quiz ---------- */
 
-  // A lesson's phrases are dealt out once, in a fixed mixed order, into up to
+  // A lesson's quizzes come in QUIZ_SETS sets, as the teacher asked: the
+  // short quizzes, then a timed Advanced Quiz, then the same again. In the
+  // Results sheet set s (0, 1) saves its short quizzes as SET_STEP*s + 1 to
+  // SET_STEP*s + QUIZ_COUNT and its Advanced Quiz as SET_STEP*s + ADVANCED_QUIZ,
+  // so the first set keeps the numbers it had before there was a second.
+  var SET_STEP = 10;
+  var ADVANCED_QUIZ = 9;
+
+  function quizSet(number) {
+    return Math.floor((number - 1) / SET_STEP);
+  }
+
+  function isAdvancedQuiz(number) {
+    return number % SET_STEP === ADVANCED_QUIZ;
+  }
+
+  // Every quiz of the lesson, in order: { number, part } or { number, advanced }.
+  function lessonQuizzes(lesson) {
+    var list = [];
+    for (var s = 0; s < QUIZ_SETS; s++) {
+      quizPlan(lesson, s).forEach(function (part, i) { list.push({ number: s * SET_STEP + i + 1, part: part }); });
+      list.push({ number: s * SET_STEP + ADVANCED_QUIZ, advanced: true });
+    }
+    return list;
+  }
+
+  // The number students see: the second set's short quizzes go on from the
+  // first set's (Quiz 5 after Quiz 4), and the Advanced Quizzes are 1 and 2.
+  function quizShownNumber(lesson, number) {
+    var set = quizSet(number);
+    if (isAdvancedQuiz(number)) return set + 1;
+    var before = set ? (lesson ? quizPlan(lesson, 0).length : QUIZ_COUNT) * set : 0;
+    return before + number - set * SET_STEP;
+  }
+
+  // "Quiz 6", "Advanced Quiz 2": in English on the Teacher page.
+  function quizName(lesson, number, english) {
+    var text = isAdvancedQuiz(number) ? "Advanced Quiz {n}" : "Quiz {n}";
+    var n = quizShownNumber(lesson, number);
+    return english ? text.replace("{n}", n) : t(text, { n: n });
+  }
+
+  // A lesson's phrases are dealt out in a fixed mixed order into up to
   // QUIZ_COUNT short quizzes, so Quiz 1 always covers the same phrases and
-  // the quizzes don't repeat each other. Each quiz is CHOICES_PER_QUIZ
-  // multiple-choice questions and one matching round.
-  function quizPlan(lesson) {
-    if (lesson.quizPlan) return lesson.quizPlan;
+  // the quizzes of a set don't repeat each other. The second set deals them
+  // again in a new mix, starting from the phrases the first set left out,
+  // so between them the two sets cover every phrase. Each quiz is
+  // CHOICES_PER_QUIZ multiple-choice questions and one matching round.
+  function quizPlan(lesson, set) {
+    set = set || 0;
+    var plans = lesson.quizPlans || (lesson.quizPlans = []);
+    if (plans[set]) return plans[set];
     var seen = {};
     var rows = [];
     lesson.sections.forEach(function (section) {
@@ -2794,6 +2842,11 @@
     seededShuffle(rows, hashText(lesson.id));
     var size = CHOICES_PER_QUIZ + PAIRS_PER_QUIZ;
     var count = Math.max(rows.length ? 1 : 0, Math.min(QUIZ_COUNT, Math.floor(rows.length / size)));
+    if (set) {
+      var used = Math.min(rows.length, count * size);
+      var others = seededShuffle(rows.slice(0, used), hashText(lesson.id + "|set " + (set + 1)));
+      rows = seededShuffle(rows.slice(used).concat(others).slice(0, used), hashText(lesson.id + "|mix " + (set + 1)));
+    }
     var plan = [];
     for (var i = 0; i < count; i++) {
       var chunk = rows.slice(i * size, (i + 1) * size);
@@ -2801,7 +2854,7 @@
       // A short lesson: too few left for a matching round, so ask them as choices.
       plan.push(pairs.length >= 3 ? { choice: chunk.slice(0, CHOICES_PER_QUIZ), match: pairs } : { choice: chunk, match: [] });
     }
-    lesson.quizPlan = plan;
+    plans[set] = plan;
     return plan;
   }
 
@@ -2827,9 +2880,10 @@
     return row.forms[Math.floor(Math.random() * row.forms.length)];
   }
 
-  // Quiz number `number` (1-based) of the lesson. The matching round counts as one question.
+  // Short quiz `number` of the lesson, as saved (see SET_STEP). The matching round counts as one question.
   function buildQuiz(lesson, number) {
-    var part = quizPlan(lesson)[number - 1];
+    var set = quizSet(number);
+    var part = quizPlan(lesson, set)[number - set * SET_STEP - 1];
     var items = part.choice.map(function (row) {
       var form = anyForm(row);
       return { type: "choice", form: form, options: makeOptions(form, lesson.forms), picked: null };
@@ -2905,18 +2959,23 @@
   }
 
   function renderQuizPicker(lesson) {
-    var plan = quizPlan(lesson);
-    if (!plan.length) return el("p", { class: "notice", text: t("This lesson has no phrases yet.") });
+    if (!quizPlan(lesson).length) return el("p", { class: "notice", text: t("This lesson has no phrases yet.") });
+    var quizzes = lessonQuizzes(lesson);
     var best = quizBests(lesson);
     var saving = !!config.resultsUrl && !!state.student;
     var top = null;
     Object.keys(best).forEach(function (n) {
       if (!top || best[n].score / best[n].total > top.score / top.total) top = best[n];
     });
-    var intro = t(plan.length === 1
-      ? "One short quiz: multiple choice, then a matching round that counts as one question. Take it as often as you like."
-      : "{n} short quizzes, each on different phrases: multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.", { n: plan.length })
-      + (saving ? " " + t("Your highest score is the one that counts for this lesson.") : "");
+    var intro = t("{n} short quizzes, in two sets that mix the lesson's phrases differently. Each is multiple choice, then a matching round that counts as one question. Take them in any order, as often as you like.", {
+      n: quizzes.filter(function (q) { return !q.advanced; }).length
+    }) + (saving ? " " + t("Your highest score is the one that counts for this lesson.") : "");
+    // One row of buttons per set, each ending with its Advanced Quiz.
+    var sets = [];
+    quizzes.forEach(function (q) {
+      var set = quizSet(q.number);
+      (sets[set] || (sets[set] = [])).push(q.advanced ? advancedPick(lesson, q.number, best[q.number]) : quizPick(lesson, q, best[q.number]));
+    });
     return el("div", { class: "card" }, [
       el("h2", { text: t("Choose a quiz"), style: "margin-top:0" }), // the lesson's name is above, under the buttons
       el("p", { text: intro }),
@@ -2925,32 +2984,34 @@
         el("strong", { class: "score-pill " + scoreClass(top.score, top.total), text: top.score + " / " + top.total })
       ]) : null,
       state.student ? null : el("p", { class: "hint", text: t("You're signed in as the teacher, so your scores won't be saved.") }),
-      el("div", { class: "quiz-picks" }, plan.map(function (part, i) {
-        var number = i + 1;
-        var mine = best[number];
-        return el("button", {
-          class: "quiz-pick",
-          type: "button",
-          onclick: function () { state.quiz = buildQuiz(lesson, number); render(); }
-        }, [
-          el("span", { class: "quiz-pick-name", text: t("Quiz {n}", { n: number }) }),
-          el("span", { class: "quiz-pick-meta", text: t("{n} questions", { n: part.choice.length + (part.match.length ? 1 : 0) }) }),
-          mine
-            ? el("span", { class: "score-pill " + scoreClass(mine.score, mine.total), text: t("Best {score}", { score: mine.score + " / " + mine.total }) })
-            : el("span", { class: "quiz-pick-meta", text: t("Not taken yet") })
-        ]);
-      }).concat([advancedPick(lesson, best[ADVANCED_QUIZ])])),
-      el("p", { class: "hint", text: t("The Advanced Quiz is timed, like the live class game: {n} questions both ways, and faster answers score more points.", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) })
+    ].concat(sets.map(function (picks) {
+      return el("div", { class: "quiz-picks" }, picks);
+    }), [
+      el("p", { class: "hint", text: t("The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) })
+    ]));
+  }
+
+  function quizPick(lesson, q, mine) {
+    return el("button", {
+      class: "quiz-pick",
+      type: "button",
+      onclick: function () { state.quiz = buildQuiz(lesson, q.number); render(); }
+    }, [
+      el("span", { class: "quiz-pick-name", text: quizName(lesson, q.number) }),
+      el("span", { class: "quiz-pick-meta", text: t("{n} questions", { n: q.part.choice.length + (q.part.match.length ? 1 : 0) }) }),
+      mine
+        ? el("span", { class: "score-pill " + scoreClass(mine.score, mine.total), text: t("Best {score}", { score: mine.score + " / " + mine.total }) })
+        : el("span", { class: "quiz-pick-meta", text: t("Not taken yet") })
     ]);
   }
 
-  function advancedPick(lesson, mine) {
+  function advancedPick(lesson, number, mine) {
     return el("button", {
       class: "quiz-pick advanced",
       type: "button",
-      onclick: function () { state.quiz = buildAdvanced(lesson); render(); }
+      onclick: function () { state.quiz = buildAdvanced(lesson, number); render(); }
     }, [
-      el("span", { class: "quiz-pick-name", text: t("Advanced Quiz") }),
+      el("span", { class: "quiz-pick-name", text: quizName(lesson, number) }),
       el("span", { class: "quiz-pick-meta", text: t("{n} timed questions", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) }),
       mine
         ? el("span", { class: "score-pill " + scoreClass(mine.score, mine.total), text: t("Best {score}", { score: mine.score + " / " + mine.total }) })
@@ -2961,7 +3022,7 @@
   function renderProgress(quiz) {
     var pct = Math.round((quiz.index / quiz.items.length) * 100);
     return [
-      el("p", { class: "quiz-progress", text: t("Quiz {n} · Question {q} of {count} · Score {score}", { n: quiz.number, q: quiz.index + 1, count: quiz.items.length, score: quiz.score }) }),
+      el("p", { class: "quiz-progress", text: t("Quiz {n} · Question {q} of {count} · Score {score}", { n: quizShownNumber(findLesson(quiz.lessonId), quiz.number), q: quiz.index + 1, count: quiz.items.length, score: quiz.score }) }),
       el("div", { class: "progress-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + pct + "%" })])
     ];
   }
@@ -3146,7 +3207,7 @@
     var pct = quiz.total ? Math.round((quiz.score / quiz.total) * 100) : 0;
     var message = pct === 100 ? t("Perfect! מְצוּיָן") : pct >= 80 ? t("Great work!") : pct >= 50 ? t("Good effort. Review the phrases below and try again.") : t("Keep practising with the lesson sheet, then try again.");
     var children = [
-      el("p", { class: "quiz-progress", text: quiz.advanced ? t("Advanced Quiz · Your score") : t("Quiz {n} · Your score", { n: quiz.number }) }),
+      el("p", { class: "quiz-progress", text: t(quiz.advanced ? "Advanced Quiz {n} · Your score" : "Quiz {n} · Your score", { n: quizShownNumber(lesson, quiz.number) }) }),
       el("p", { class: "score", text: quiz.score + " / " + quiz.total }),
       quiz.advanced ? el("p", { class: "game-points big", text: gamePointsText(quiz.points) }) : null,
       el("p", { text: message })
@@ -3184,7 +3245,7 @@
         class: "btn",
         type: "button",
         text: t("Try this one again"),
-        onclick: function () { state.quiz = quiz.advanced ? buildAdvanced(lesson) : buildQuiz(lesson, quiz.number); render(); }
+        onclick: function () { state.quiz = quiz.advanced ? buildAdvanced(lesson, quiz.number) : buildQuiz(lesson, quiz.number); render(); }
       }),
       el("a", { class: "btn", href: lessonUrl(lesson, "sheet"), text: t("Back to the lesson sheet") })
     ]));
@@ -3194,24 +3255,20 @@
   }
 
   /* ---------- Advanced Quiz ----------
-     The last quiz of every lesson, as the teacher asked: the live class game,
-     played alone. ADVANCED_SIZE timed questions on the lesson's phrases, both
+     The last quiz of each set (see QUIZ_SETS), as the teacher asked: the live
+     class game, played alone. ADVANCED_SIZE timed questions on the lesson's phrases, both
      ways (the meaning to choose the Hebrew for, or the Hebrew to choose the
      meaning of), four answers marked א ב ג ד, and points like the game: 500 to
      1,000 for a right answer (more the faster), plus a bonus for answers right
      in a row. It's saved like the other quizzes, as right answers out of the
-     questions, under quiz number ADVANCED_QUIZ. */
+     questions, under quiz number ADVANCED_QUIZ (19 for the second set's). Each
+     try asks ADVANCED_SIZE phrases picked afresh from the whole lesson. */
 
-  var ADVANCED_QUIZ = 9;       // its number in the Results sheet; the short quizzes are 1 to QUIZ_COUNT
   var ADVANCED_SIZE = 10;
   var ADVANCED_SECONDS = 15;
   var ADVANCED_READY_MS = 1500; // "Get ready!" before each question
 
-  function quizName(number) {
-    return number === ADVANCED_QUIZ ? t("Advanced Quiz") : t("Quiz {n}", { n: number });
-  }
-
-  function buildAdvanced(lesson) {
+  function buildAdvanced(lesson, number) {
     var first = Math.random() < 0.5 ? 0 : 1;
     var questions = shuffle(gameRows(lesson)).slice(0, ADVANCED_SIZE).map(function (row, i) {
       var form = anyForm(row);
@@ -3220,7 +3277,7 @@
     var quiz = {
       advanced: true,
       lessonId: lesson.id,
-      number: ADVANCED_QUIZ,
+      number: number || ADVANCED_QUIZ,
       questions: questions,
       index: 0,
       stage: "ready",   // "ready", "open", then "answered" (also when the time ran out)
@@ -3305,7 +3362,7 @@
     quiz.count = null;
     quiz.worth = null;
     var head = el("div", { class: "game-head" }, [
-      el("span", { class: "game-step", text: t("Advanced Quiz") + " · " + t("Question {q} of {count}", { q: quiz.index + 1, count: quiz.questions.length }) }),
+      el("span", { class: "game-step", text: quizName(findLesson(quiz.lessonId), quiz.number) + " · " + t("Question {q} of {count}", { q: quiz.index + 1, count: quiz.questions.length }) }),
       el("span", { class: "game-points", text: gamePointsText(quiz.points) })
     ]);
     if (quiz.stage === "ready") {
@@ -4161,7 +4218,7 @@
       var best = bestScores(tries)[0];
       var tried = {};
       tries.forEach(function (r) { if (r.quiz) tried[r.quiz] = true; });
-      var quizCount = lesson ? quizPlan(lesson).length + 1 : 0; // and the Advanced Quiz
+      var quizCount = lesson ? lessonQuizzes(lesson).length : 0;
       var last = tries.reduce(function (a, r) { return r.finishedAt > a ? r.finishedAt : a; }, "");
       return el("tr", null, [
         name,
@@ -6876,7 +6933,7 @@
         return el("li", null, [
           el("div", { class: "attempt-head" }, [
             el("strong", { class: "score-pill " + scoreClass(r.score, r.total), text: r.score + " / " + r.total }),
-            el("span", { class: "muted", text: (r.quiz ? (r.quiz === ADVANCED_QUIZ ? "Advanced Quiz" : "Quiz " + r.quiz) + " · " : "") + formatTime(r.finishedAt) })
+            el("span", { class: "muted", text: (r.quiz ? quizName(lesson, r.quiz, true) + " · " : "") + formatTime(r.finishedAt) })
           ]),
           r.missed ? el("p", { class: "attempt-missed", text: "Missed: " + r.missed }) : el("p", { class: "attempt-missed", text: "No mistakes." })
         ]);
@@ -6912,7 +6969,7 @@
     (t.signIns || []).forEach(function (s) { add("signin", s.at, s.student, "Signed in", ""); });
     t.results.forEach(function (r) {
       var lesson = findLesson(r.lessonId);
-      add("quiz", r.finishedAt, r.student, "Quiz", (lesson ? lessonName(lesson) : r.lessonTitle) + (r.quiz ? (r.quiz === ADVANCED_QUIZ ? " · advanced quiz" : " · quiz " + r.quiz) : ""), r);
+      add("quiz", r.finishedAt, r.student, "Quiz", (lesson ? lessonName(lesson) : r.lessonTitle) + (r.quiz ? " · " + quizName(lesson, r.quiz, true).toLowerCase() : ""), r);
     });
     t.practice.forEach(function (p) { add("practice", p.at, p.student, "Word of the day", p.word); });
     // Each student once per class, when they first joined it (the rows come oldest first).
