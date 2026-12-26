@@ -546,7 +546,38 @@ window.HebrewClass.text.fr = {
   "Next time, Continue with Google is all you need.": "La prochaine fois, Continuer avec Google suffit.",
   "Intro video": "Vidéo de présentation",
   "What Hebrew Class offers": "Ce que propose le Cours d'hébreu",
-  "Add Hebrew Class to your home screen": "Ajoute le Cours d'hébreu à ton écran d'accueil"
+  "Add Hebrew Class to your home screen": "Ajoute le Cours d'hébreu à ton écran d'accueil",
+
+  // The guide (#/guide)
+  "How to use the site": "Comment utiliser le site",
+  "How to use the site: video and guide": "Comment utiliser le site : vidéo et guide",
+  "Watch the short video, or read the steps below.": "Regarde la courte vidéo ou lis les étapes ci-dessous.",
+  "The video has music and no speech. The words are in the picture.": "La vidéo a de la musique, sans voix. Le texte est à l'image.",
+  "1. Sign in": "1. Connecte-toi",
+  "Type your name and press Sign in. Use the same name every time, so your scores stay together.": "Tape ton nom et appuie sur Se connecter. Utilise toujours le même nom, pour garder tous tes scores ensemble.",
+  "An email and a PIN are optional. With a PIN, only you and your teacher can open your progress report, and you'll need it to sign in again.": "L'e-mail et le code PIN sont facultatifs. Avec un code PIN, seuls toi et [ton professeur] pouvez ouvrir ton rapport de progrès, et il te le faudra pour te reconnecter.",
+  "2. Open the lesson of the week": "2. Ouvre la leçon de la semaine",
+  "Press Lessons at the top and choose a lesson. New lessons appear on Sundays.": "Appuie sur Leçons en haut et choisis une leçon. Les nouvelles leçons arrivent le dimanche.",
+  "The lesson sheet shows the meaning, how it sounds, and the Hebrew. Press a speaker to hear a phrase.": "La fiche de la leçon montre le sens, la prononciation et l'hébreu. Appuie sur un haut-parleur pour écouter une phrase.",
+  "Press Print or save as PDF to keep it on paper or on your phone.": "Appuie sur Imprimer ou enregistrer en PDF pour la garder sur papier ou sur ton téléphone.",
+  "3. Practise on your own": "3. Entraîne-toi de ton côté",
+  "Press Self study. Word by word shows one phrase at a time, with a button to hear it.": "Appuie sur Étude. Mot à mot montre une phrase à la fois, avec un bouton pour l'écouter.",
+  "Quiz checks what you remember. Take each quiz as often as you like: your best score is the one that counts.": "Quiz vérifie ce que tu as retenu. Refais chaque quiz autant que tu veux : c'est ton meilleur score qui compte.",
+  "Word of the day brings a new word or short phrase every day. If you missed a day, the past week's are below it.": "Mot du jour apporte chaque jour un nouveau mot ou une courte phrase. Si tu as manqué un jour, ceux de la semaine passée sont en dessous.",
+  "How to say turns a short phrase into Hebrew. Type it, or press the microphone and say it.": "Comment dire traduit une courte phrase en hébreu. Tape-la, ou appuie sur le micro et dis-la.",
+  "For a harder exercise, untick Show vowel marks or Show transliteration.": "Pour un exercice plus difficile, décoche Afficher les voyelles ou Afficher la translittération.",
+  "4. Join the live class": "4. Rejoins le cours en direct",
+  "When your teacher starts the class, press Live class, then Join the class.": "Quand [ton professeur] commence le cours, appuie sur Direct, puis sur Rejoindre le cours.",
+  "You see the word your teacher is on. When the class has a video call, it opens on the same page.": "Tu vois le mot où en est [ton professeur]. Quand le cours a un appel vidéo, il s'ouvre sur la même page.",
+  "There may be a quiz game too: the faster you give the right answer, the more points you get.": "Il peut aussi y avoir un jeu de questions : plus tu réponds juste rapidement, plus tu gagnes de points.",
+  "5. See how you are doing": "5. Vois où tu en es",
+  "My progress shows your best scores, the Words of the day you practised, and the phrases to go over again.": "Mes progrès montre tes meilleurs scores, les Mots du jour pratiqués et les phrases à revoir.",
+  "The championship board on the Lessons page shows this week's points. Quizzes, the Word of the day and the live class all earn points.": "Le tableau des champions, sur la page Leçons, montre les points de la semaine. Les quiz, le Mot du jour et le cours en direct rapportent des points.",
+  "Good to know": "Bon à savoir",
+  "Choose your language at the top of the page.": "Choisis ta langue en haut de la page.",
+  "Add to home screen, in Self study, puts an icon on your phone, so the class opens like an app.": "Ajouter à l'écran d'accueil, dans Étude, met une icône sur ton téléphone pour ouvrir le cours comme une application.",
+  "If you forget your PIN, press Forgot your PIN? on the sign-in page. You get a code by email, or your teacher can help.": "Si tu oublies ton code PIN, appuie sur Code PIN oublié ? sur la page de connexion. Tu reçois un code par e-mail, ou [ton professeur] peut t'aider.",
+  "Have an idea for a lesson? Send it under Suggestions, in Self study.": "Tu as une idée de leçon ? Envoie-la dans Suggestions, dans Étude."
 };
 
 // How the texts above name the teacher: "le professeur", as the teacher asked.

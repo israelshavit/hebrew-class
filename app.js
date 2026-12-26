@@ -680,6 +680,7 @@
     if (parts[0] === "progress") return { view: "progress" };
     if (parts[0] === "share") return { view: "share" };
     if (parts[0] === "privacy") return { view: "privacy" };
+    if (parts[0] === "guide") return { view: "guide" };
     if (parts[0] === "lesson" && parts[1]) {
       return {
         view: "lesson",
@@ -751,7 +752,7 @@
 
   /* ---------- Rendering ---------- */
 
-  var PAGE_TITLES = { teacher: "Teacher dashboard", study: "Self study", suggestions: "Suggestions box", progress: "My progress", share: "Share", privacy: "Privacy policy" };
+  var PAGE_TITLES = { teacher: "Teacher dashboard", study: "Self study", suggestions: "Suggestions box", progress: "My progress", share: "Share", privacy: "Privacy policy", guide: "How to use the site" };
 
   function render() {
     var app = document.getElementById("app");
@@ -765,6 +766,7 @@
     renderNav();
     if (view === "teacher") app.appendChild(renderTeacher());
     else if (view === "privacy") app.appendChild(renderPrivacy()); // open to all: Google Play links to it
+    else if (view === "guide") app.appendChild(renderGuide()); // open to all: new students read it before signing in
     else if (!signedIn()) app.appendChild(renderSignIn());
     // A student can't open a lesson before its Sunday, except in a live class the teacher moved there.
     else if (view === "lesson") app.appendChild(lesson && (isTeacher() || isReleased(lesson) || state.route.tab === "live") ? renderLesson(lesson) : renderNotFound());
@@ -1665,6 +1667,9 @@
           render();
         } }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "▶" }), t("New here? Watch a 1-minute introduction")])
       ]),
+      el("p", { class: "intro-link" }, [
+        el("a", { href: "#/guide" }, [el("span", { class: "intro-play", "aria-hidden": "true", text: "?" }), t("How to use the site: video and guide")])
+      ]),
       renderGoogleButton(),
       el("form", {
         class: "card",
@@ -2354,6 +2359,7 @@
       item("suggestions", "#/suggestions", t("Suggestions")),
       runningAsApp() ? null : item("icon", "#/study/icon", t("Add to home screen")), // not once it's there
       item("intro", "#/study/intro", t("Intro video")),
+      item("guide", "#/guide", t("How to use the site")),
       quiz.menu, // the lesson lists open below all the buttons
       cards.menu
     ]);
@@ -4478,6 +4484,57 @@
      the site and results-sheet/Code.gs do, and change PRIVACY_UPDATED with it. */
 
   var PRIVACY_UPDATED = "2026-12-12";
+
+  // How to use the site: a video of each part (guide/, one per language, made by
+  // promo/guide-video.js) and the same steps in writing.
+  function renderGuide() {
+    function section(title, items) {
+      return el("div", { class: "card privacy-card" }, [el("h2", { text: t(title) }), el("ul", null, items.map(function (item) {
+        return el("li", { text: t(item) });
+      }))]);
+    }
+    // From GitHub Pages, like the intro video: Cloudflare doesn't send parts of a file, which an iPhone needs.
+    var folder = location.hostname === "hebrew.shavit.com.au" ? "https://israelshavit.github.io/hebrew-class/guide/" : "guide/";
+    return el("section", { class: "privacy" }, [
+      el("h1", { text: t("How to use the site") }),
+      el("p", { class: "lede", text: t("Watch the short video, or read the steps below.") }),
+      el("video", { class: "intro-video guide-video no-print", src: folder + "guide-" + uiLang + ".mp4", poster: "guide/poster-" + uiLang + ".jpg",
+        "aria-label": t("How to use the site"), controls: "", playsinline: "", preload: "none" }),
+      el("p", { class: "hint no-print", text: t("The video has music and no speech. The words are in the picture.") }),
+      section("1. Sign in", [
+        "Type your name and press Sign in. Use the same name every time, so your scores stay together.",
+        "An email and a PIN are optional. With a PIN, only you and your teacher can open your progress report, and you'll need it to sign in again."
+      ]),
+      section("2. Open the lesson of the week", [
+        "Press Lessons at the top and choose a lesson. New lessons appear on Sundays.",
+        "The lesson sheet shows the meaning, how it sounds, and the Hebrew. Press a speaker to hear a phrase.",
+        "Press Print or save as PDF to keep it on paper or on your phone."
+      ]),
+      section("3. Practise on your own", [
+        "Press Self study. Word by word shows one phrase at a time, with a button to hear it.",
+        "Quiz checks what you remember. Take each quiz as often as you like: your best score is the one that counts.",
+        "Word of the day brings a new word or short phrase every day. If you missed a day, the past week's are below it.",
+        "How to say turns a short phrase into Hebrew. Type it, or press the microphone and say it.",
+        "For a harder exercise, untick Show vowel marks or Show transliteration."
+      ]),
+      section("4. Join the live class", [
+        "When your teacher starts the class, press Live class, then Join the class.",
+        "You see the word your teacher is on. When the class has a video call, it opens on the same page.",
+        "There may be a quiz game too: the faster you give the right answer, the more points you get."
+      ]),
+      section("5. See how you are doing", [
+        "My progress shows your best scores, the Words of the day you practised, and the phrases to go over again.",
+        "The championship board on the Lessons page shows this week's points. Quizzes, the Word of the day and the live class all earn points."
+      ]),
+      section("Good to know", [
+        "Choose your language at the top of the page.",
+        "Add to home screen, in Self study, puts an icon on your phone, so the class opens like an app.",
+        "If you forget your PIN, press Forgot your PIN? on the sign-in page. You get a code by email, or your teacher can help.",
+        "Have an idea for a lesson? Send it under Suggestions, in Self study."
+      ]),
+      el("p", null, [el("a", { class: "btn primary", href: "#/", text: signedIn() ? t("Back to the lessons") : t("Back to sign in") })])
+    ]);
+  }
 
   function renderPrivacy() {
     function section(title, items) {
