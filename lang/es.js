@@ -232,6 +232,7 @@ window.HebrewClass.text.es = {
   "{n} timed questions": "{n} preguntas con tiempo",
   "Worth {points}": "Vale {points}",
   "The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Las pruebas avanzadas tienen tiempo, como el juego de la clase en vivo: {n} preguntas en las dos direcciones, y las respuestas más rápidas suman más puntos.",
+  "Advanced Quiz 3 shows pictures: choose the Hebrew for each one.": "La prueba avanzada 3 muestra imágenes: elige el hebreo de cada una.",
 
   // Word of the day
   "There is no word of the day yet.": "Todavía no hay palabra del día.",
@@ -425,7 +426,7 @@ window.HebrewClass.text.es = {
 
   // Live class: quiz game
   "Quiz game": "Juego de preguntas",
-  "Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row, and everyone sees the leaderboard after each question.": "Juega un cuestionario sobre esta lección con toda la clase. Cada pregunta se abre en la pantalla de cada estudiante al mismo tiempo, con cuatro respuestas para elegir. Una respuesta correcta da de 500 a 1000 puntos (más si es rápida), con un bono por respuestas correctas seguidas, y después de cada pregunta todos ven la tabla de posiciones.",
+  "Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row. After each question everyone sees who answered fastest, and the leaderboard.": "Juega un cuestionario sobre esta lección con toda la clase. Cada pregunta se abre en la pantalla de cada estudiante al mismo tiempo, con cuatro respuestas para elegir. Una respuesta correcta da de 500 a 1000 puntos (más si es rápida), con un bono por respuestas correctas seguidas. Después de cada pregunta todos ven quién respondió más rápido y la tabla de posiciones.",
   "Questions": "Preguntas",
   "Time for each question": "Tiempo por pregunta",
   "{n} seconds": "{n} segundos",
@@ -437,10 +438,17 @@ window.HebrewClass.text.es = {
   "Get ready!": "¡Prepárate!",
   "Read the Hebrew and choose what it means.": "Lee el hebreo y elige qué significa.",
   "Read the meaning and choose the Hebrew.": "Lee el significado y elige el hebreo.",
+  "Look at the picture and choose the Hebrew.": "Mira la imagen y elige el hebreo.",
   "What does it mean?": "¿Qué significa?",
   "How do you say it in Hebrew?": "¿Cómo se dice en hebreo?",
   "How many chose it": "Cuántas personas la eligieron",
   "Leaderboard": "Tabla de posiciones",
+  "This question": "Esta pregunta",
+  "{n} s": "{n} s",
+  "Every other game is a picture game: each question shows a picture, to choose its Hebrew.": "Un juego sí y otro no es de imágenes: cada pregunta muestra una imagen para elegir cómo se dice en hebreo.",
+  "Kind of game": "Tipo de juego",
+  "Words": "Palabras",
+  "Pictures": "Imágenes",
   "No answer this time": "Esta vez no respondiste",
   "Not this time": "Esta vez no",
   "With a {bonus}-point bonus for {n} right in a row!": "¡Con un bono de {bonus} puntos por {n} correctas seguidas!",
@@ -462,6 +470,8 @@ window.HebrewClass.text.es = {
   "Nobody answered this time.": "Esta vez nadie respondió.",
   "You finished in place {place} of {count}, with {points}.": "Terminaste en el puesto {place} de {count}, con {points}.",
   "Play again": "Jugar otra vez",
+  "Play a picture game": "Jugar con imágenes",
+  "Play a word game": "Jugar con palabras",
   "Back to the words": "Volver a las palabras",
   "Well done! Your teacher will go on with the class in a moment.": "¡Bien hecho! Tu docente seguirá con la clase en un momento.",
   "Moving on…": "Avanzando…",

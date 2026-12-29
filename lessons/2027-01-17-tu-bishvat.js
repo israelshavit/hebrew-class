@@ -21,11 +21,11 @@ HebrewClass.addLesson({
         ["Tu BiShvat", "Tu Bishvat", "טוּ בִּשְׁבָט", "Tu BiShvat", "Tu BiShvat", "Tou Bichvat", "Ту би-Шват"],
         ["Happy Tu BiShvat!", "Tu Bishvat same'ach!", "טוּ בִּשְׁבָט שָׂמֵחַ!", "¡Feliz Tu BiShvat!", "Feliz Tu BiShvat!", "Joyeux Tou Bichvat !", "С праздником Ту би-Шват!"],
         ["New Year for the trees", "Rosh ha-shana la-ilanot", "רֹאשׁ הַשָּׁנָה לָאִילָנוֹת", "Año Nuevo de los árboles", "Ano Novo das árvores", "Nouvel An des arbres", "Новый год деревьев"],
-        ["Tree", "Etz", "עֵץ", "Árbol", "Árvore", "Arbre", "Дерево"],
+        ["Tree", "Etz", "עֵץ", "Árbol", "Árvore", "Arbre", "Дерево", "🌳"],
         ["Trees", "Etzim", "עֵצִים", "Árboles", "Árvores", "Arbres", "Деревья"],
         ["Fruit", "Pri", "פְּרִי", "Fruta", "Fruta", "Fruit", "Плод"],
         ["Fruits", "Perot", "פֵּרוֹת", "Frutas", "Frutas", "Fruits", "Плоды"],
-        ["To plant", "Lata'at", "לָטַעַת", "Plantar", "Plantar", "Planter", "Сажать"],
+        ["To plant", "Lata'at", "לָטַעַת", "Plantar", "Plantar", "Planter", "Сажать", "🌱"],
         ["We plant a tree.", "Not'im etz.", "נוֹטְעִים עֵץ.", "Plantamos un árbol.", "Plantamos uma árvore.", "On plante un arbre.", "Мы сажаем дерево."]
       ]
     },
@@ -38,9 +38,9 @@ HebrewClass.addLesson({
       ru: { title: "Семь видов – שִׁבְעַת הַמִּינִים", explanation: "Тора восхваляет Землю Израиля за семь видов плодов (Второзаконие 8:8). В Ту би-Шват принято есть её плоды: виноград, инжир, гранаты, оливки и финики.\nAnavim (виноград) и te'enim (инжир) — формы множественного числа: одна виноградина — enav." },
       rows: [
         ["The seven species", "Shiv'at ha-minim", "שִׁבְעַת הַמִּינִים", "Las siete especies", "As sete espécies", "Les sept espèces", "Семь видов"],
-        ["Wheat", "Chita", "חִטָּה", "Trigo", "Trigo", "Blé", "Пшеница"],
+        ["Wheat", "Chita", "חִטָּה", "Trigo", "Trigo", "Blé", "Пшеница", "🌾"],
         ["Barley", "Se'ora", "שְׂעוֹרָה", "Cebada", "Cevada", "Orge", "Ячмень"],
-        ["Grapes", "Anavim", "עֲנָבִים", "Uvas", "Uvas", "Raisins", "Виноград"],
+        ["Grapes", "Anavim", "עֲנָבִים", "Uvas", "Uvas", "Raisins", "Виноград", "🍇"],
         ["Figs", "Te'enim", "תְּאֵנִים", "Higos", "Figos", "Figues", "Инжир"],
         ["Pomegranate", "Rimon", "רִמּוֹן", "Granada", "Romã", "Grenade", "Гранат"],
         ["Olives", "Zeytim", "זֵיתִים", "Aceitunas", "Azeitonas", "Olives", "Оливки"],
@@ -55,9 +55,9 @@ HebrewClass.addLesson({
       fr: { title: "D'autres fruits – עוֹד פֵּרוֹת", explanation: "L'amandier est le premier à fleurir en Israël, vers Tou Bichvat, blanc et rose en plein hiver.\nTapuz (orange) est la forme courte de tapu'ach zahav, « pomme d'or »." },
       ru: { title: "Ещё фрукты – עוֹד פֵּרוֹת", explanation: "Миндаль зацветает в Израиле первым, около Ту би-Шват, — белым и розовым посреди зимы.\nTapuz (апельсин) — сокращение от tapu'ach zahav, «золотое яблоко»." },
       rows: [
-        ["Apple", "Tapu'ach", "תַּפּוּחַ", "Manzana", "Maçã", "Pomme", "Яблоко"],
-        ["Orange", "Tapuz", "תַּפּוּז", "Naranja", "Laranja", "Orange", "Апельсин"],
-        ["Banana", "Banana", "בָּנָנָה", "Banana", "Banana", "Banane", "Банан"],
+        ["Apple", "Tapu'ach", "תַּפּוּחַ", "Manzana", "Maçã", "Pomme", "Яблоко", "🍎"],
+        ["Orange", "Tapuz", "תַּפּוּז", "Naranja", "Laranja", "Orange", "Апельсин", "🍊"],
+        ["Banana", "Banana", "בָּנָנָה", "Banana", "Banana", "Banane", "Банан", "🍌"],
         ["Almond", "Shaked", "שָׁקֵד", "Almendra", "Amêndoa", "Amande", "Миндаль"],
         ["Almond tree", "Shkediya", "שְׁקֵדִיָּה", "Almendro", "Amendoeira", "Amandier", "Миндальное дерево"]
       ]

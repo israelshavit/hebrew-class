@@ -21,12 +21,12 @@ HebrewClass.addLesson({
         ["Purim", "Purim", "פּוּרִים", "Purim", "Purim", "Pourim", "Пурим"],
         ["Happy Purim!", "Purim same'ach!", "פּוּרִים שָׂמֵחַ!", "¡Feliz Purim!", "Feliz Purim!", "Joyeux Pourim !", "Весёлого Пурима!"],
         ["To dress up", "Lehitchapes", "לְהִתְחַפֵּשׂ", "Disfrazarse", "Fantasiar-se", "Se déguiser", "Наряжаться"],
-        ["Costume", "Tachposet", "תַּחְפֹּשֶׂת", "Disfraz", "Fantasia", "Déguisement", "Маскарадный костюм"],
-        ["Mask", "Masecha", "מַסֵּכָה", "Máscara", "Máscara", "Masque", "Маска"],
+        ["Costume", "Tachposet", "תַּחְפֹּשֶׂת", "Disfraz", "Fantasia", "Déguisement", "Маскарадный костюм", "🦸"],
+        ["Mask", "Masecha", "מַסֵּכָה", "Máscara", "Máscara", "Masque", "Маска", "🎭"],
         ["Noisemaker (gragger)", "Ra'ashan", "רַעֲשָׁן", "Matraca", "Matraca", "Crécelle", "Трещотка"],
         ["Hamantaschen", "Oznei Haman", "אָזְנֵי הָמָן", "Orejas de Amán (hamantaschen)", "Orelhas de Hamã (hamantaschen)", "Oreilles d'Haman (hamantaschen)", "Уши Амана (оменташи)"],
-        ["The Scroll of Esther (Megillah)", "Megilat Ester", "מְגִלַּת אֶסְתֵּר", "El Rollo de Ester (Meguilá)", "O Rolo de Ester (Meguilá)", "Le Rouleau d'Esther (Méguila)", "Свиток Эстер (Мегила)"],
-        ["Party", "Mesiba", "מְסִבָּה", "Fiesta", "Festa", "Fête", "Вечеринка"]
+        ["The Scroll of Esther (Megillah)", "Megilat Ester", "מְגִלַּת אֶסְתֵּר", "El Rollo de Ester (Meguilá)", "O Rolo de Ester (Meguilá)", "Le Rouleau d'Esther (Méguila)", "Свиток Эстер (Мегила)", "📜"],
+        ["Party", "Mesiba", "מְסִבָּה", "Fiesta", "Festa", "Fête", "Вечеринка", "🎉"]
       ]
     },
     {
@@ -41,9 +41,9 @@ HebrewClass.addLesson({
         ["Mordechai", "Mordechai", "מָרְדְּכַי", "Mardoqueo", "Mordecai", "Mardochée", "Мордехай"],
         ["Haman", "Haman", "הָמָן", "Amán", "Hamã", "Haman", "Аман"],
         ["King Ahasuerus", "Achashverosh ha-melech", "אֲחַשְׁוֵרוֹשׁ הַמֶּלֶךְ", "El rey Asuero", "O rei Assuero", "Le roi Assuérus", "Царь Ахашверош"],
-        ["King", "Melech", "מֶלֶךְ", "Rey", "Rei", "Roi", "Царь"],
-        ["Queen", "Malka", "מַלְכָּה", "Reina", "Rainha", "Reine", "Царица"],
-        ["Lot, as in drawing lots (pur)", "Pur", "פּוּר", "Suerte, como en echar suertes (pur)", "Sorte, como em tirar a sorte (pur)", "Sort, comme dans tirer au sort (pour)", "Жребий (пур)"]
+        ["King", "Melech", "מֶלֶךְ", "Rey", "Rei", "Roi", "Царь", "🤴"],
+        ["Queen", "Malka", "מַלְכָּה", "Reina", "Rainha", "Reine", "Царица", "👸"],
+        ["Lot, as in drawing lots (pur)", "Pur", "פּוּר", "Suerte, como en echar suertes (pur)", "Sorte, como em tirar a sorte (pur)", "Sort, comme dans tirer au sort (pour)", "Жребий (пур)", "🎲"]
       ]
     },
     {
@@ -54,7 +54,7 @@ HebrewClass.addLesson({
       fr: { title: "Les mitsvot de Pourim – מִצְווֹת הַחַג", explanation: "Pourim a quatre mitsvot : écouter la Méguila, michloa'h manot (des cadeaux de nourriture aux amis), matanot la-evyonim (des dons aux pauvres) et un festin le jour de Pourim." },
       ru: { title: "Заповеди Пурима – מִצְווֹת הַחַג", explanation: "В Пурим четыре заповеди: слушать Мегилу, mishloach manot (угощения друзьям), matanot la-evyonim (подарки бедным) и праздничная трапеза днём в Пурим." },
       rows: [
-        ["Gifts of food to friends (mishloach manot)", "Mishlo'ach manot", "מִשְׁלוֹחַ מָנוֹת", "Regalos de comida a amigos (mishloaj manot)", "Presentes de comida para amigos (mishloach manot)", "Cadeaux de nourriture aux amis (michloa'h manot)", "Угощения друзьям (мишлоах манот)"],
+        ["Gifts of food to friends (mishloach manot)", "Mishlo'ach manot", "מִשְׁלוֹחַ מָנוֹת", "Regalos de comida a amigos (mishloaj manot)", "Presentes de comida para amigos (mishloach manot)", "Cadeaux de nourriture aux amis (michloa'h manot)", "Угощения друзьям (мишлоах манот)", "🎁"],
         ["Gifts to the poor", "Matanot la-evyonim", "מַתְּנוֹת לָאֶבְיוֹנִים", "Regalos a los pobres", "Presentes para os pobres", "Dons aux pauvres", "Подарки бедным"],
         ["The Purim feast", "Se'udat Purim", "סְעוּדַת פּוּרִים", "El banquete de Purim", "O banquete de Purim", "Le festin de Pourim", "Пуримская трапеза"],
         ["Reading the Megillah", "Kri'at ha-megila", "קְרִיאַת הַמְּגִלָּה", "La lectura de la Meguilá", "A leitura da Meguilá", "La lecture de la Méguila", "Чтение Мегилы"]

@@ -18,17 +18,17 @@ HebrewClass.addLesson({
       fr: { title: "Sur la table – עַל הַשֻּׁלְחָן", explanation: "Beytza (œuf) est féminin, mais son pluriel est beytzim, avec la terminaison qui marque d'habitude le masculin.\nGvina levana (fromage blanc) est un fromage doux à tartiner, sur toutes les tables du petit-déjeuner israélien." },
       ru: { title: "На столе – עַל הַשֻּׁלְחָן", explanation: "Beytza (яйцо) — женского рода, но во множественном числе — beytzim, с окончанием, которое обычно бывает у мужского рода.\nGvina levana (белый сыр) — мягкий сыр, который мажут на хлеб; он есть на каждом израильском завтраке." },
       rows: [
-        ["Bread", "Lechem", "לֶחֶם", "Pan", "Pão", "Pain", "Хлеб"],
-        ["Egg", "Beytza", "בֵּיצָה", "Huevo", "Ovo", "Œuf", "Яйцо"],
+        ["Bread", "Lechem", "לֶחֶם", "Pan", "Pão", "Pain", "Хлеб", "🍞"],
+        ["Egg", "Beytza", "בֵּיצָה", "Huevo", "Ovo", "Œuf", "Яйцо", "🥚"],
         ["Eggs", "Beytzim", "בֵּיצִים", "Huevos", "Ovos", "Œufs", "Яйца"],
-        ["Cheese", "Gvina", "גְּבִינָה", "Queso", "Queijo", "Fromage", "Сыр"],
+        ["Cheese", "Gvina", "גְּבִינָה", "Queso", "Queijo", "Fromage", "Сыр", "🧀"],
         ["White cheese", "Gvina levana", "גְּבִינָה לְבָנָה", "Queso blanco", "Queijo branco", "Fromage blanc", "Белый сыр"],
-        ["Butter", "Chem'a", "חֶמְאָה", "Mantequilla", "Manteiga", "Beurre", "Сливочное масло"],
-        ["Honey", "Dvash", "דְּבַשׁ", "Miel", "Mel", "Miel", "Мёд"],
+        ["Butter", "Chem'a", "חֶמְאָה", "Mantequilla", "Manteiga", "Beurre", "Сливочное масло", "🧈"],
+        ["Honey", "Dvash", "דְּבַשׁ", "Miel", "Mel", "Miel", "Мёд", "🍯"],
         ["Olives", "Zeytim", "זֵיתִים", "Aceitunas", "Azeitonas", "Olives", "Оливки"],
-        ["Tomato", "Agvaniya", "עַגְבָנִיָּה", "Tomate", "Tomate", "Tomate", "Помидор"],
-        ["Cucumber", "Melafefon", "מְלָפְפוֹן", "Pepino", "Pepino", "Concombre", "Огурец"],
-        ["Salad", "Salat", "סָלָט", "Ensalada", "Salada", "Salade", "Салат"]
+        ["Tomato", "Agvaniya", "עַגְבָנִיָּה", "Tomate", "Tomate", "Tomate", "Помидор", "🍅"],
+        ["Cucumber", "Melafefon", "מְלָפְפוֹן", "Pepino", "Pepino", "Concombre", "Огурец", "🥒"],
+        ["Salad", "Salat", "סָלָט", "Ensalada", "Salada", "Salade", "Салат", "🥗"]
       ]
     },
     {
@@ -41,12 +41,12 @@ HebrewClass.addLesson({
       rows: [
         ["Israeli breakfast", "Aruchat boker yisra'elit", "אֲרוּחַת בֹּקֶר יִשְׂרְאֵלִית", "Desayuno israelí", "Café da manhã israelense", "Petit-déjeuner israélien", "Израильский завтрак"],
         ["Israeli salad", "Salat yerakot", "סָלָט יְרָקוֹת", "Ensalada israelí", "Salada israelense", "Salade israélienne", "Израильский салат"],
-        ["Omelette", "Chavita", "חֲבִיתָה", "Omelet", "Omelete", "Omelette", "Омлет"],
-        ["Shakshuka", "Shakshuka", "שַׁקְשׁוּקָה", "Shakshuka", "Shakshuka", "Chakchouka", "Шакшука"],
+        ["Omelette", "Chavita", "חֲבִיתָה", "Omelet", "Omelete", "Omelette", "Омлет", "🍳"],
+        ["Shakshuka", "Shakshuka", "שַׁקְשׁוּקָה", "Shakshuka", "Shakshuka", "Chakchouka", "Шакшука", "🥘"],
         ["Hummus", "Chumus", "חוּמוּס", "Hummus", "Homus", "Houmous", "Хумус"],
         ["Tahini", "Tchina", "טְחִינָה", "Tahini", "Tahine", "Tahini", "Тхина"],
-        ["Pita", "Pita", "פִּתָּה", "Pan pita", "Pão sírio (pita)", "Pain pita", "Пита"],
-        ["Falafel", "Falafel", "פָלָאפֶל", "Falafel", "Falafel", "Falafel", "Фалафель"]
+        ["Pita", "Pita", "פִּתָּה", "Pan pita", "Pão sírio (pita)", "Pain pita", "Пита", "🥙"],
+        ["Falafel", "Falafel", "פָלָאפֶל", "Falafel", "Falafel", "Falafel", "Фалафель", "🧆"]
       ]
     },
     {
@@ -63,7 +63,7 @@ HebrewClass.addLesson({
         ["I'm vegetarian. (m/f)", ["Ani tzimchoni.", "Ani tzimchonit."], ["אֲנִי צִמְחוֹנִי.", "אֲנִי צִמְחוֹנִית."], "Soy vegetariano/a. (m/f)", "Sou vegetariano/a. (m/f)", ["Je suis végétarien.", "Je suis végétarienne."], ["Я вегетарианец.","Я вегетарианка."]],
         ["Can you pass me the bread? (to m/f)", ["Ata yachol leha'avir li et ha-lechem?", "At yechola leha'avir li et ha-lechem?"], ["אַתָּה יָכוֹל לְהַעֲבִיר לִי אֶת הַלֶּחֶם?", "אַתְּ יְכוֹלָה לְהַעֲבִיר לִי אֶת הַלֶּחֶם?"], "¿Me pasas el pan? (a él/ella)", "Você pode me passar o pão? (para ele/ela)", "Tu peux me passer le pain ? (à lui/elle)", "Можешь передать мне хлеб? (ему/ей)"],
         ["Enjoy your meal!", "Bete'avon!", "בְּתֵאָבוֹן!", "¡Buen provecho!", "Bom apetite!", "Bon appétit !", "Приятного аппетита!"],
-        ["It's very tasty!", "Ze ta'im me'od!", "זֶה טָעִים מְאוֹד!", "¡Está muy rico!", "Está uma delícia!", "C'est délicieux !", "Очень вкусно!"],
+        ["It's very tasty!", "Ze ta'im me'od!", "זֶה טָעִים מְאוֹד!", "¡Está muy rico!", "Está uma delícia!", "C'est délicieux !", "Очень вкусно!", "😋"],
         ["I'm full. (m/f)", ["Ani save'a.", "Ani sve'a."], ["אֲנִי שָׂבֵעַ.", "אֲנִי שְׂבֵעָה."], "Estoy lleno/a. (m/f)", "Estou satisfeito/a. (m/f)", "Je suis rassasié/e. (m/f)", "Я сыт/а. (м/ж)"]
       ]
     },
@@ -75,10 +75,10 @@ HebrewClass.addLesson({
       fr: { title: "Les saveurs – טְעָמִים", explanation: "Les adjectifs se placent après le nom et s'accordent avec lui : lechem tari (pain frais, masculin), gvina triya (fromage frais, féminin).\nCharif (épicé) désigne aussi la sauce piquante : yesh charif? (il y a de la sauce piquante ?)." },
       ru: { title: "Вкусы – טְעָמִים", explanation: "Прилагательные стоят после существительного и согласуются с ним: lechem tari (свежий хлеб, мужской род), gvina triya (свежий сыр, женский род).\nCharif (острый) — это ещё и острый соус: yesh charif? (есть острый соус?)." },
       rows: [
-        ["Sweet", "Matok", "מָתוֹק", "Dulce", "Doce", "Sucré", "Сладкий"],
-        ["Salty", "Maluach", "מָלוּחַ", "Salado", "Salgado", "Salé", "Солёный"],
-        ["Sour", "Chamutz", "חָמוּץ", "Ácido", "Azedo", "Acide", "Кислый"],
-        ["Spicy", "Charif", "חָרִיף", "Picante", "Apimentado", "Épicé", "Острый"],
+        ["Sweet", "Matok", "מָתוֹק", "Dulce", "Doce", "Sucré", "Сладкий", "🍬"],
+        ["Salty", "Maluach", "מָלוּחַ", "Salado", "Salgado", "Salé", "Солёный", "🧂"],
+        ["Sour", "Chamutz", "חָמוּץ", "Ácido", "Azedo", "Acide", "Кислый", "🍋"],
+        ["Spicy", "Charif", "חָרִיף", "Picante", "Apimentado", "Épicé", "Острый", "🌶️"],
         ["Fresh", "Tari", "טָרִי", "Fresco", "Fresco", "Frais", "Свежий"]
       ]
     }

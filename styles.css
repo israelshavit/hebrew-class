@@ -672,6 +672,7 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .game-q { margin: 0 0 6px; color: var(--muted); font-weight: 600; }
 .game-meaning { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.3; }
 .game-he { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.4; }
+.game-picture { margin: 0; font-size: 5rem; line-height: 1.2; }
 .game-tr { margin: 0 0 6px; color: var(--muted); font-style: italic; }
 .game-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .game-tile {
@@ -769,6 +770,13 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
 .game-board-place { flex: none; width: 24px; font-weight: 800; color: var(--accent-dark); }
 .game-board-name { flex: 1; overflow-wrap: anywhere; }
 .game-board-points { flex: none; font-variant-numeric: tabular-nums; }
+.game-board-time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.game-round .game-board-points { min-width: 4.5em; text-align: right; }
+.game-round li.game-wrong { color: var(--muted); }
+.game-round li.game-wrong .game-board-time { color: var(--bad); font-weight: 700; }
+/* This question and the leaderboard: side by side where there's room, as on the teacher's screen. */
+.game-boards { display: grid; gap: 0 24px; align-items: start; }
+@media (min-width: 760px) { .game-boards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
 .game-final-title { margin: 0 0 16px; font-size: 1.5rem; }
 .game-podium { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px; max-width: 480px; margin: 0 auto 16px; }
 .game-stand { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
@@ -811,6 +819,7 @@ a.resource-meta { color: var(--accent-dark); justify-self: start; }
   .game-tile-count { left: 6px; padding: 0 4px; }
   .game-he { font-size: 2rem; }
   .game-meaning { font-size: 1.3rem; }
+  .game-picture { font-size: 4rem; }
   .game-tiles.meanings .game-tile { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {

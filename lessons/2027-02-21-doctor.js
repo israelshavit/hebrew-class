@@ -20,13 +20,13 @@ HebrewClass.addLesson({
       rows: [
         ["Body", "Guf", "גּוּף", "Cuerpo", "Corpo", "Corps", "Тело"],
         ["Head", "Rosh", "רֹאשׁ", "Cabeza", "Cabeça", "Tête", "Голова"],
-        ["Eyes", "Eynayim", "עֵינַיִם", "Ojos", "Olhos", "Yeux", "Глаза"],
-        ["Ears", "Oznayim", "אָזְנַיִם", "Orejas", "Orelhas", "Oreilles", "Уши"],
-        ["Nose", "Af", "אַף", "Nariz", "Nariz", "Nez", "Нос"],
-        ["Mouth", "Pe", "פֶּה", "Boca", "Boca", "Bouche", "Рот"],
-        ["Teeth", "Shinayim", "שִׁנַּיִם", "Dientes", "Dentes", "Dents", "Зубы"],
-        ["Hand", "Yad", "יָד", "Mano", "Mão", "Main", "Рука"],
-        ["Leg / Foot", "Regel", "רֶגֶל", "Pierna / Pie", "Perna / Pé", "Jambe / Pied", "Нога / Ступня"],
+        ["Eyes", "Eynayim", "עֵינַיִם", "Ojos", "Olhos", "Yeux", "Глаза", "👀"],
+        ["Ears", "Oznayim", "אָזְנַיִם", "Orejas", "Orelhas", "Oreilles", "Уши", "👂"],
+        ["Nose", "Af", "אַף", "Nariz", "Nariz", "Nez", "Нос", "👃"],
+        ["Mouth", "Pe", "פֶּה", "Boca", "Boca", "Bouche", "Рот", "👄"],
+        ["Teeth", "Shinayim", "שִׁנַּיִם", "Dientes", "Dentes", "Dents", "Зубы", "🦷"],
+        ["Hand", "Yad", "יָד", "Mano", "Mão", "Main", "Рука", "✋"],
+        ["Leg / Foot", "Regel", "רֶגֶל", "Pierna / Pie", "Perna / Pé", "Jambe / Pied", "Нога / Ступня", "🦵"],
         ["Back", "Gav", "גַּב", "Espalda", "Costas", "Dos", "Спина"],
         ["Stomach", "Beten", "בֶּטֶן", "Estómago", "Barriga", "Ventre", "Живот"]
       ]
@@ -39,13 +39,13 @@ HebrewClass.addLesson({
       fr: { title: "Chez le médecin – אֵצֶל הָרוֹפֵא", explanation: "Chaque Israélien est affilié à une kupat cholim, une caisse d'assurance maladie, qui gère les centres médicaux du quartier.\nTor veut dire tour ou file d'attente : likbo'a tor, c'est prendre rendez-vous." },
       ru: { title: "У врача – אֵצֶל הָרוֹפֵא", explanation: "Каждый израильтянин состоит в kupat cholim — больничной кассе, которая содержит районные поликлиники.\nTor значит «очередь»: likbo'a tor — записаться на приём." },
       rows: [
-        ["Doctor (m/f)", ["Rofe", "Rof'a"], ["רוֹפֵא", "רוֹפְאָה"], "Médico/a (m/f)", "Médico/a (m/f)", "Médecin (m/f)", "Врач (м/ж)"],
-        ["Clinic", "Mirpa'a", "מִרְפָּאָה", "Clínica", "Clínica", "Centre médical", "Поликлиника"],
+        ["Doctor (m/f)", ["Rofe", "Rof'a"], ["רוֹפֵא", "רוֹפְאָה"], "Médico/a (m/f)", "Médico/a (m/f)", "Médecin (m/f)", "Врач (м/ж)", "🩺"],
+        ["Clinic", "Mirpa'a", "מִרְפָּאָה", "Clínica", "Clínica", "Centre médical", "Поликлиника", "🏥"],
         ["Pharmacy", "Beit merkachat", "בֵּית מִרְקַחַת", "Farmacia", "Farmácia", "Pharmacie", "Аптека"],
-        ["Medicine", "Trufa", "תְּרוּפָה", "Medicamento", "Remédio", "Médicament", "Лекарство"],
-        ["Fever", "Chom", "חֹם", "Fiebre", "Febre", "Fièvre", "Высокая температура"],
+        ["Medicine", "Trufa", "תְּרוּפָה", "Medicamento", "Remédio", "Médicament", "Лекарство", "💊"],
+        ["Fever", "Chom", "חֹם", "Fiebre", "Febre", "Fièvre", "Высокая температура", "🤒"],
         ["Pain", "Ke'ev", "כְּאֵב", "Dolor", "Dor", "Douleur", "Боль"],
-        ["Appointment", "Tor", "תּוֹר", "Turno (cita)", "Consulta marcada", "Rendez-vous", "Запись к врачу"],
+        ["Appointment", "Tor", "תּוֹר", "Turno (cita)", "Consulta marcada", "Rendez-vous", "Запись к врачу", "📅"],
         ["Health fund (kupat cholim)", "Kupat cholim", "קֻפַּת חוֹלִים", "Mutual de salud (kupat cholim)", "Plano de saúde (kupat cholim)", "Caisse d'assurance maladie (kupat cholim)", "Больничная касса (купат холим)"]
       ]
     },

@@ -238,6 +238,7 @@ window.HebrewClass.text.ru = {
   "{n} timed questions": ["{n} вопрос на время", "{n} вопроса на время", "{n} вопросов на время"],
   "Worth {points}": "Можно получить: {points}",
   "The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.": "Тесты повышенной сложности идут на время, как игра на онлайн-уроке: вопросы в обе стороны (всего {n}), и за быстрые ответы дают больше баллов.",
+  "Advanced Quiz 3 shows pictures: choose the Hebrew for each one.": "В тесте повышенной сложности 3 — картинки: для каждой выбери слово на иврите.",
 
   // Word of the day
   "There is no word of the day yet.": "Слова дня пока нет.",
@@ -430,7 +431,7 @@ window.HebrewClass.text.ru = {
 
   // Live class: quiz game
   "Quiz game": "Игра-викторина",
-  "Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row, and everyone sees the leaderboard after each question.": "Сыграй в викторину по этому уроку со всем классом. Каждый вопрос появляется на экранах всех учеников одновременно, с четырьмя вариантами ответа. Верный ответ приносит от 500 до 1000 баллов (больше — за быстрый), плюс бонус за серию верных ответов, а после каждого вопроса все видят таблицу лидеров.",
+  "Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row. After each question everyone sees who answered fastest, and the leaderboard.": "Сыграй в викторину по этому уроку со всем классом. Каждый вопрос появляется на экранах всех учеников одновременно, с четырьмя вариантами ответа. Верный ответ приносит от 500 до 1000 баллов (больше — за быстрый), плюс бонус за серию верных ответов. После каждого вопроса все видят, кто ответил быстрее всех, и таблицу лидеров.",
   "Questions": "Вопросы",
   "Time for each question": "Время на вопрос",
   "{n} seconds": ["{n} секунда", "{n} секунды", "{n} секунд"],
@@ -442,10 +443,17 @@ window.HebrewClass.text.ru = {
   "Get ready!": "Приготовься!",
   "Read the Hebrew and choose what it means.": "Прочитай на иврите и выбери, что это значит.",
   "Read the meaning and choose the Hebrew.": "Прочитай значение и выбери слово на иврите.",
+  "Look at the picture and choose the Hebrew.": "Посмотри на картинку и выбери слово на иврите.",
   "What does it mean?": "Что это значит?",
   "How do you say it in Hebrew?": "Как это сказать на иврите?",
   "How many chose it": "Сколько выбрали",
   "Leaderboard": "Таблица лидеров",
+  "This question": "Этот вопрос",
+  "{n} s": "{n} с",
+  "Every other game is a picture game: each question shows a picture, to choose its Hebrew.": "Каждая вторая игра — с картинками: в каждом вопросе картинка, и нужно выбрать, как это сказать на иврите.",
+  "Kind of game": "Вид игры",
+  "Words": "Слова",
+  "Pictures": "Картинки",
   "No answer this time": "В этот раз без ответа",
   "Not this time": "В этот раз мимо",
   "With a {bonus}-point bonus for {n} right in a row!": "И бонус {bonus} за серию верных ответов подряд: {n}!",
@@ -467,6 +475,8 @@ window.HebrewClass.text.ru = {
   "Nobody answered this time.": "В этот раз никто не ответил.",
   "You finished in place {place} of {count}, with {points}.": "Итог: {place}-е место из {count}, {points}.",
   "Play again": "Сыграть ещё раз",
+  "Play a picture game": "Сыграть с картинками",
+  "Play a word game": "Сыграть со словами",
   "Back to the words": "Назад к словам",
   "Well done! Your teacher will go on with the class in a moment.": "Молодец! Преподаватель сейчас продолжит урок.",
   "Moving on…": "Идём дальше…",

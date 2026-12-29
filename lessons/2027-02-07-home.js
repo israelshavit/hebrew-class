@@ -18,13 +18,13 @@ HebrewClass.addLesson({
       fr: { title: "Les pièces – חֲדָרִים", explanation: "Les Israéliens décrivent un appartement par ses pièces : dirat shlosha chadarim, un trois-pièces, compte les chambres et le salon.\nCheder (pièce) devient chadar devant un autre nom : chadar shena, « pièce de sommeil », c'est une chambre." },
       ru: { title: "Комнаты – חֲדָרִים", explanation: "Израильтяне описывают квартиру по числу комнат: dirat shlosha chadarim — трёхкомнатная квартира, считают спальни и гостиную.\nCheder (комната) перед другим существительным превращается в chadar: chadar shena, «комната сна», — спальня." },
       rows: [
-        ["House", "Bayit", "בַּיִת", "Casa", "Casa", "Maison", "Дом"],
-        ["Apartment", "Dira", "דִּירָה", "Departamento", "Apartamento", "Appartement", "Квартира"],
+        ["House", "Bayit", "בַּיִת", "Casa", "Casa", "Maison", "Дом", "🏠"],
+        ["Apartment", "Dira", "דִּירָה", "Departamento", "Apartamento", "Appartement", "Квартира", "🏢"],
         ["Room", "Cheder", "חֶדֶר", "Habitación", "Cômodo", "Pièce", "Комната"],
-        ["Kitchen", "Mitbach", "מִטְבָּח", "Cocina", "Cozinha", "Cuisine", "Кухня"],
+        ["Kitchen", "Mitbach", "מִטְבָּח", "Cocina", "Cozinha", "Cuisine", "Кухня", "🍳"],
         ["Living room", "Salon", "סָלוֹן", "Sala", "Sala", "Salon", "Гостиная"],
         ["Bedroom", "Chadar shena", "חֲדַר שֵׁנָה", "Dormitorio", "Quarto", "Chambre", "Спальня"],
-        ["Bathroom", "Ambatya", "אַמְבַּטְיָה", "Baño", "Banheiro", "Salle de bain", "Ванная"],
+        ["Bathroom", "Ambatya", "אַמְבַּטְיָה", "Baño", "Banheiro", "Salle de bain", "Ванная", "🛁"],
         ["Balcony", "Mirpeset", "מִרְפֶּסֶת", "Balcón", "Varanda", "Balcon", "Балкон"]
       ]
     },
@@ -37,13 +37,13 @@ HebrewClass.addLesson({
       ru: { title: "Мебель – רָהִיטִים", explanation: "Menora значит «лампа»; храмовая менора была его большим светильником.\nAron — любой шкаф: aron sfarim — книжный шкаф." },
       rows: [
         ["Table", "Shulchan", "שֻׁלְחָן", "Mesa", "Mesa", "Table", "Стол"],
-        ["Chair", "Kise", "כִּסֵּא", "Silla", "Cadeira", "Chaise", "Стул"],
-        ["Bed", "Mita", "מִטָּה", "Cama", "Cama", "Lit", "Кровать"],
-        ["Sofa", "Sapa", "סַפָּה", "Sofá", "Sofá", "Canapé", "Диван"],
+        ["Chair", "Kise", "כִּסֵּא", "Silla", "Cadeira", "Chaise", "Стул", "🪑"],
+        ["Bed", "Mita", "מִטָּה", "Cama", "Cama", "Lit", "Кровать", "🛏️"],
+        ["Sofa", "Sapa", "סַפָּה", "Sofá", "Sofá", "Canapé", "Диван", "🛋️"],
         ["Wardrobe", "Aron", "אָרוֹן", "Armario", "Armário", "Armoire", "Шкаф"],
-        ["Door", "Delet", "דֶּלֶת", "Puerta", "Porta", "Porte", "Дверь"],
+        ["Door", "Delet", "דֶּלֶת", "Puerta", "Porta", "Porte", "Дверь", "🚪"],
         ["Window", "Chalon", "חַלּוֹן", "Ventana", "Janela", "Fenêtre", "Окно"],
-        ["Lamp", "Menora", "מְנוֹרָה", "Lámpara", "Luminária", "Lampe", "Лампа"]
+        ["Lamp", "Menora", "מְנוֹרָה", "Lámpara", "Luminária", "Lampe", "Лампа", "💡"]
       ]
     },
     {

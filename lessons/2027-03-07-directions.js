@@ -18,16 +18,16 @@ HebrewClass.addLesson({
       fr: { title: "Les lieux de la ville – מְקוֹמוֹת בָּעִיר", explanation: "Kikar, c'est une place, et aussi un rond-point, le carrefour typique en Israël.\nRamzor (feu de circulation) est formé de remez (signal) et or (lumière)." },
       ru: { title: "Места в городе – מְקוֹמוֹת בָּעִיר", explanation: "Kikar — площадь, а ещё круговой перекрёсток, обычная израильская развязка.\nRamzor (светофор) сложен из remez (знак) и or (свет)." },
       rows: [
-        ["City", "Ir", "עִיר", "Ciudad", "Cidade", "Ville", "Город"],
+        ["City", "Ir", "עִיר", "Ciudad", "Cidade", "Ville", "Город", "🏙️"],
         ["Street", "Rechov", "רְחוֹב", "Calle", "Rua", "Rue", "Улица"],
         ["Corner", "Pina", "פִּנָּה", "Esquina", "Esquina", "Coin", "Угол"],
-        ["Traffic light", "Ramzor", "רַמְזוֹר", "Semáforo", "Semáforo", "Feu de circulation", "Светофор"],
+        ["Traffic light", "Ramzor", "רַמְזוֹר", "Semáforo", "Semáforo", "Feu de circulation", "Светофор", "🚦"],
         ["Square / Roundabout", "Kikar", "כִּכָּר", "Plaza / Rotonda", "Praça / Rotatória", "Place / Rond-point", "Площадь / Круговой перекрёсток"],
-        ["Bank", "Bank", "בַּנְק", "Banco", "Banco", "Banque", "Банк"],
-        ["Post office", "Do'ar", "דֹּאַר", "Correo", "Correio", "Bureau de poste", "Почта"],
-        ["Supermarket", "Super", "סוּפֶּר", "Supermercado", "Supermercado", "Supermarché", "Супермаркет"],
-        ["Hotel", "Malon", "מָלוֹן", "Hotel", "Hotel", "Hôtel", "Гостиница"],
-        ["Hospital", "Beit cholim", "בֵּית חוֹלִים", "Hospital", "Hospital", "Hôpital", "Больница"]
+        ["Bank", "Bank", "בַּנְק", "Banco", "Banco", "Banque", "Банк", "🏦"],
+        ["Post office", "Do'ar", "דֹּאַר", "Correo", "Correio", "Bureau de poste", "Почта", "📮"],
+        ["Supermarket", "Super", "סוּפֶּר", "Supermercado", "Supermercado", "Supermarché", "Супермаркет", "🛒"],
+        ["Hotel", "Malon", "מָלוֹן", "Hotel", "Hotel", "Hôtel", "Гостиница", "🏨"],
+        ["Hospital", "Beit cholim", "בֵּית חוֹלִים", "Hospital", "Hospital", "Hôpital", "Больница", "🏥"]
       ]
     },
     {
@@ -54,9 +54,9 @@ HebrewClass.addLesson({
       fr: { title: "Le chemin – הַדֶּרֶךְ", explanation: "Pour indiquer le chemin, on utilise le futur comme demande polie : tifne (tourne), tamshich (continue), avec -i à la fin pour une femme : tifni, tamshichi.\nBa-regel, c'est « à pied », littéralement « par la jambe »." },
       ru: { title: "Дорога – הַדֶּרֶךְ", explanation: "Дорогу объясняют формой будущего времени — это вежливая просьба: tifne (поверни), tamshich (продолжай), а для женщины с -i на конце: tifni, tamshichi.\nBa-regel — «пешком», дословно «ногой»." },
       rows: [
-        ["Turn right. (to m/f)", ["Tifne yamina.", "Tifni yamina."], ["תִּפְנֶה יָמִינָה.", "תִּפְנִי יָמִינָה."], "Dobla a la derecha. (a él/ella)", "Vire à direita. (para ele/ela)", "Tourne à droite. (à lui/elle)", "Поверни направо. (ему/ей)"],
-        ["Turn left at the traffic light. (to m/f)", ["Tifne smola ba-ramzor.", "Tifni smola ba-ramzor."], ["תִּפְנֶה שְׂמֹאלָה בָּרַמְזוֹר.", "תִּפְנִי שְׂמֹאלָה בָּרַמְזוֹר."], "Dobla a la izquierda en el semáforo. (a él/ella)", "Vire à esquerda no semáforo. (para ele/ela)", "Tourne à gauche au feu. (à lui/elle)", "Поверни налево на светофоре. (ему/ей)"],
-        ["Go straight on. (to m/f)", ["Tamshich yashar.", "Tamshichi yashar."], ["תַּמְשִׁיךְ יָשָׁר.", "תַּמְשִׁיכִי יָשָׁר."], "Sigue derecho. (a él/ella)", "Siga em frente. (para ele/ela)", "Continue tout droit. (à lui/elle)", "Иди прямо. (ему/ей)"],
+        ["Turn right. (to m/f)", ["Tifne yamina.", "Tifni yamina."], ["תִּפְנֶה יָמִינָה.", "תִּפְנִי יָמִינָה."], "Dobla a la derecha. (a él/ella)", "Vire à direita. (para ele/ela)", "Tourne à droite. (à lui/elle)", "Поверни направо. (ему/ей)", "➡️"],
+        ["Turn left at the traffic light. (to m/f)", ["Tifne smola ba-ramzor.", "Tifni smola ba-ramzor."], ["תִּפְנֶה שְׂמֹאלָה בָּרַמְזוֹר.", "תִּפְנִי שְׂמֹאלָה בָּרַמְזוֹר."], "Dobla a la izquierda en el semáforo. (a él/ella)", "Vire à esquerda no semáforo. (para ele/ela)", "Tourne à gauche au feu. (à lui/elle)", "Поверни налево на светофоре. (ему/ей)", "⬅️"],
+        ["Go straight on. (to m/f)", ["Tamshich yashar.", "Tamshichi yashar."], ["תַּמְשִׁיךְ יָשָׁר.", "תַּמְשִׁיכִי יָשָׁר."], "Sigue derecho. (a él/ella)", "Siga em frente. (para ele/ela)", "Continue tout droit. (à lui/elle)", "Иди прямо. (ему/ей)", "⬆️"],
         ["At the end of the street", "Be-sof ha-rechov", "בְּסוֹף הָרְחוֹב", "Al final de la calle", "No fim da rua", "Au bout de la rue", "В конце улицы"],
         ["It's five minutes on foot.", "Ze chamesh dakot ba-regel.", "זֶה חָמֵשׁ דַּקּוֹת בָּרֶגֶל.", "Está a cinco minutos a pie.", "Fica a cinco minutos a pé.", "C'est à cinq minutes à pied.", "Это пять минут пешком."]
       ]

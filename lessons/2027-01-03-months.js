@@ -42,8 +42,8 @@ HebrewClass.addLesson({
       rows: [
         ["Month", "Chodesh", "חֹדֶשׁ", "Mes", "Mês", "Mois", "Месяц"],
         ["Year", "Shana", "שָׁנָה", "Año", "Ano", "Année", "Год"],
-        ["Date", "Ta'arich", "תַּאֲרִיךְ", "Fecha", "Data", "Date", "Дата"],
-        ["Birthday", "Yom huledet", "יוֹם הֻלֶּדֶת", "Cumpleaños", "Aniversário", "Anniversaire", "День рождения"],
+        ["Date", "Ta'arich", "תַּאֲרִיךְ", "Fecha", "Data", "Date", "Дата", "📅"],
+        ["Birthday", "Yom huledet", "יוֹם הֻלֶּדֶת", "Cumpleaños", "Aniversário", "Anniversaire", "День рождения", "🎂"],
         ["This year", "Ha-shana", "הַשָּׁנָה", "Este año", "Este ano", "Cette année", "Этот год"],
         ["Next month", "Ha-chodesh ha-ba", "הַחֹדֶשׁ הַבָּא", "El mes que viene", "O mês que vem", "Le mois prochain", "Следующий месяц"],
         ["Next year", "Ha-shana ha-ba'a", "הַשָּׁנָה הַבָּאָה", "El año que viene", "O ano que vem", "L'année prochaine", "Следующий год"],
@@ -74,9 +74,9 @@ HebrewClass.addLesson({
       ru: { title: "Еврейский календарь – הַלּוּחַ הָעִבְרִי", explanation: "Еврейские праздники идут по еврейскому календарю, месяцы которого следуют за луной, а в некоторые годы добавляется лишний месяц, чтобы не отставать от времён года. Поэтому Ханука и Песах каждый год выпадают на разные даты.\nRosh chodesh, «голова месяца», — первый день каждого еврейского месяца." },
       rows: [
         ["The Hebrew calendar", "Ha-lu'ach ha-ivri", "הַלּוּחַ הָעִבְרִי", "El calendario hebreo", "O calendário hebraico", "Le calendrier hébraïque", "Еврейский календарь"],
-        ["Start of the month (Rosh Chodesh)", "Rosh chodesh", "רֹאשׁ חֹדֶשׁ", "Comienzo del mes (Rosh Jódesh)", "Início do mês (Rosh Chodesh)", "Début du mois (Roch 'Hodech)", "Начало месяца (Рош Ходеш)"],
-        ["Tishrei (month of Rosh Hashanah)", "Tishrei", "תִּשְׁרֵי", "Tishrei (mes de Rosh Hashaná)", "Tishrei (mês de Rosh Hashaná)", "Tichri (mois de Roch Hachana)", "Тишрей (месяц Рош ха-Шана)"],
-        ["Kislev (month of Chanukah)", "Kislev", "כִּסְלֵו", "Kislev (mes de Janucá)", "Kislev (mês de Chanucá)", "Kislev (mois de Hanoukka)", "Кислев (месяц Хануки)"],
+        ["Start of the month (Rosh Chodesh)", "Rosh chodesh", "רֹאשׁ חֹדֶשׁ", "Comienzo del mes (Rosh Jódesh)", "Início do mês (Rosh Chodesh)", "Début du mois (Roch 'Hodech)", "Начало месяца (Рош Ходеш)", "🌒"],
+        ["Tishrei (month of Rosh Hashanah)", "Tishrei", "תִּשְׁרֵי", "Tishrei (mes de Rosh Hashaná)", "Tishrei (mês de Rosh Hashaná)", "Tichri (mois de Roch Hachana)", "Тишрей (месяц Рош ха-Шана)", "🍎🍯"],
+        ["Kislev (month of Chanukah)", "Kislev", "כִּסְלֵו", "Kislev (mes de Janucá)", "Kislev (mês de Chanucá)", "Kislev (mois de Hanoukka)", "Кислев (месяц Хануки)", "🕎"],
         ["Nisan (month of Pesach)", "Nisan", "נִיסָן", "Nisán (mes de Pésaj)", "Nissan (mês de Pessach)", "Nissan (mois de Pessa'h)", "Нисан (месяц Песаха)"]
       ]
     }

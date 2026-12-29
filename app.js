@@ -236,7 +236,9 @@
   // ["English (m/f)", ["translit m", "translit f"], ["Hebrew m", "Hebrew f"]].
   // A fourth item is the meaning in Spanish, a fifth in Portuguese, a sixth in
   // French, a seventh in Russian (fr: { … } and ru: { … } on the lesson and its
-  // sections, like es and pt). A lesson and
+  // sections, like es and pt). An eighth item, for a phrase that can be shown
+  // as a picture, is that picture: one emoji (or a few), for the picture
+  // questions (see pictureRows). A lesson and
   // each of its sections can have es: { title, subtitle, notes, explanation }
   // in Spanish, and pt: { … } in Portuguese. A lesson's picture is
   // { src, title, width, height } (es: { picture } for its Spanish copy, and so on).
@@ -251,7 +253,7 @@
         fr: section.fr || {},
         ru: section.ru || {},
         rows: (section.rows || []).map(function (r, ri) {
-          var row = { id: si + "-" + ri, en: r[0], es: r[3] || "", pt: r[4] || "", fr: r[5] || "", ru: r[6] || "", forms: [] };
+          var row = { id: si + "-" + ri, en: r[0], es: r[3] || "", pt: r[4] || "", fr: r[5] || "", ru: r[6] || "", picture: r[7] || "", forms: [] };
           var tr = r[1];
           var he = r[2];
           if (Array.isArray(he)) {
@@ -2787,8 +2789,31 @@
   // Results sheet set s (0, 1) saves its short quizzes as SET_STEP*s + 1 to
   // SET_STEP*s + QUIZ_COUNT and its Advanced Quiz as SET_STEP*s + ADVANCED_QUIZ,
   // so the first set keeps the numbers it had before there was a second.
+  // A lesson with pictures (Lesson 7 on, as the teacher asked) has Advanced
+  // Quiz 3 after them, with pictures (PICTURE_QUIZ: saved as 29).
   var SET_STEP = 10;
   var ADVANCED_QUIZ = 9;
+  var PICTURE_QUIZ = QUIZ_SETS * SET_STEP + ADVANCED_QUIZ;
+  var PICTURE_MIN = 4; // pictures a lesson needs for picture questions: one right answer and three others
+
+  // The lesson's phrases that have a picture, each once, no two with the same picture.
+  function pictureRows(lesson) {
+    var seen = {};
+    return gameRows(lesson).filter(function (row) {
+      if (!row.picture || seen[row.picture]) return false;
+      seen[row.picture] = true;
+      return true;
+    });
+  }
+
+  function hasPictures(lesson) {
+    return pictureRows(lesson).length >= PICTURE_MIN;
+  }
+
+  // The forms of the phrases with pictures, for the answers to choose from.
+  function pictureForms(lesson) {
+    return pictureRows(lesson).reduce(function (all, row) { return all.concat(row.forms); }, []);
+  }
 
   function quizSet(number) {
     return Math.floor((number - 1) / SET_STEP);
@@ -2798,18 +2823,20 @@
     return number % SET_STEP === ADVANCED_QUIZ;
   }
 
-  // Every quiz of the lesson, in order: { number, part } or { number, advanced }.
+  // Every quiz of the lesson, in order: { number, part } or { number, advanced }
+  // (with pictures: true for Advanced Quiz 3).
   function lessonQuizzes(lesson) {
     var list = [];
     for (var s = 0; s < QUIZ_SETS; s++) {
       quizPlan(lesson, s).forEach(function (part, i) { list.push({ number: s * SET_STEP + i + 1, part: part }); });
       list.push({ number: s * SET_STEP + ADVANCED_QUIZ, advanced: true });
     }
+    if (hasPictures(lesson)) list.push({ number: PICTURE_QUIZ, advanced: true, pictures: true });
     return list;
   }
 
   // The number students see: the second set's short quizzes go on from the
-  // first set's (Quiz 5 after Quiz 4), and the Advanced Quizzes are 1 and 2.
+  // first set's (Quiz 5 after Quiz 4), and the Advanced Quizzes are 1, 2 and 3.
   function quizShownNumber(lesson, number) {
     var set = quizSet(number);
     if (isAdvancedQuiz(number)) return set + 1;
@@ -2982,6 +3009,7 @@
       var set = quizSet(q.number);
       (sets[set] || (sets[set] = [])).push(q.advanced ? advancedPick(lesson, q.number, best[q.number]) : quizPick(lesson, q, best[q.number]));
     });
+    sets = sets.filter(Boolean);
     return el("div", { class: "card" }, [
       el("h2", { text: t("Choose a quiz"), style: "margin-top:0" }), // the lesson's name is above, under the buttons
       el("p", { text: intro }),
@@ -2993,8 +3021,14 @@
     ].concat(sets.map(function (picks) {
       return el("div", { class: "quiz-picks" }, picks);
     }), [
-      el("p", { class: "hint", text: t("The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) })
+      el("p", { class: "hint", text: t("The Advanced Quizzes are timed, like the live class game: {n} questions both ways, and faster answers score more points.", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) +
+        (hasPictures(lesson) ? " " + t("Advanced Quiz 3 shows pictures: choose the Hebrew for each one.") : "") })
     ]));
+  }
+
+  // How many questions an Advanced Quiz asks.
+  function advancedSize(lesson, number) {
+    return Math.min(ADVANCED_SIZE, (number === PICTURE_QUIZ ? pictureRows(lesson) : gameRows(lesson)).length);
   }
 
   function quizPick(lesson, q, mine) {
@@ -3018,7 +3052,7 @@
       onclick: function () { state.quiz = buildAdvanced(lesson, number); render(); }
     }, [
       el("span", { class: "quiz-pick-name", text: quizName(lesson, number) }),
-      el("span", { class: "quiz-pick-meta", text: t("{n} timed questions", { n: Math.min(ADVANCED_SIZE, gameRows(lesson).length) }) }),
+      el("span", { class: "quiz-pick-meta", text: t("{n} timed questions", { n: advancedSize(lesson, number) }) }),
       mine
         ? el("span", { class: "score-pill " + scoreClass(mine.score, mine.total), text: t("Best {score}", { score: mine.score + " / " + mine.total }) })
         : el("span", { class: "quiz-pick-meta", text: t("Not taken yet") })
@@ -3268,7 +3302,9 @@
      1,000 for a right answer (more the faster), plus a bonus for answers right
      in a row. It's saved like the other quizzes, as right answers out of the
      questions, under quiz number ADVANCED_QUIZ (19 for the second set's). Each
-     try asks ADVANCED_SIZE phrases picked afresh from the whole lesson. */
+     try asks ADVANCED_SIZE phrases picked afresh from the whole lesson.
+     Advanced Quiz 3 (PICTURE_QUIZ) is the same with the lesson's pictures:
+     each shows one, to choose its Hebrew from four with pictures too. */
 
   var ADVANCED_SIZE = 10;
   var ADVANCED_SECONDS = 15;
@@ -3276,9 +3312,11 @@
 
   function buildAdvanced(lesson, number) {
     var first = Math.random() < 0.5 ? 0 : 1;
-    var questions = shuffle(gameRows(lesson)).slice(0, ADVANCED_SIZE).map(function (row, i) {
+    var pictures = number === PICTURE_QUIZ;
+    var pool = pictures ? pictureForms(lesson) : lesson.forms;
+    var questions = shuffle(pictures ? pictureRows(lesson) : gameRows(lesson)).slice(0, ADVANCED_SIZE).map(function (row, i) {
       var form = anyForm(row);
-      return { ask: (i + first) % 2 ? "he" : "meaning", form: form, options: gameOptions(form, lesson.forms), picked: null, points: 0, bonus: 0 };
+      return { ask: pictures ? "picture" : (i + first) % 2 ? "he" : "meaning", form: form, options: gameOptions(form, pool), picked: null, points: 0, bonus: 0 };
     });
     var quiz = {
       advanced: true,
@@ -3375,7 +3413,7 @@
       return el("section", { class: "card game-card" }, [
         head,
         el("p", { class: "game-ready", text: t("Get ready!") }),
-        el("p", { class: "hint game-ready-hint", text: q.ask === "he" ? t("Read the Hebrew and choose what it means.") : t("Read the meaning and choose the Hebrew.") })
+        el("p", { class: "hint game-ready-hint", text: gameReadyHint(q.ask) })
       ]);
     }
     var open = quiz.stage === "open";
@@ -3392,17 +3430,7 @@
     } else {
       nodes.push(el("div", { class: "game-time done", "aria-hidden": "true" }, [el("span")]));
     }
-    nodes.push(q.ask === "he"
-      ? el("div", { class: "game-prompt" }, [
-        el("p", { class: "game-q", text: t("What does it mean?") }),
-        el("p", { class: "game-he", lang: "he", dir: "rtl", text: heb(q.form.he) }),
-        q.form.tr && state.showTr ? el("p", { class: "game-tr", translate: "no", text: trOf(q.form) }) : null,
-        speakButton(q.form.he)
-      ])
-      : el("div", { class: "game-prompt" }, [
-        el("p", { class: "game-q", text: t("How do you say it in Hebrew?") }),
-        el("p", { class: "game-meaning", text: promptFor(q.form) })
-      ]));
+    nodes.push(gamePrompt(q.ask, q.form));
     nodes.push(el("div", { class: "game-tiles" + (q.ask === "he" ? " meanings" : "") }, q.options.map(function (form, i) {
       var cls = "game-tile game-c" + (i + 1);
       if (!open) cls += form === q.form ? " right" : form === q.picked ? " wrong" : " dim";
@@ -5379,6 +5407,7 @@
     remote: null,    // the game in the script's last reply, or null
     size: 10,        // the teacher's choices for the next game
     seconds: 25,
+    kind: "",        // "words" or "pictures" when the teacher chose; "" for the other kind than the last game's
     sending: false,  // the teacher's Start, Show the answer, Next or End is on its way
     pending: "",     // which of those, for its button to say so
     acts: 0,        // counts the starts and ends of those, so a check from before one isn't used
@@ -5429,13 +5458,25 @@
     return rows;
   }
 
-  // Questions on the lesson's phrases in a new mixed order: each shows the meaning to choose the Hebrew for.
-  function makeGameQuestions(lesson, size) {
-    return shuffle(gameRows(lesson)).slice(0, size).map(function (row) {
+  // Questions on the lesson's phrases in a new mixed order: each shows the
+  // meaning, or in a picture game the phrase's picture, to choose the Hebrew for.
+  function makeGameQuestions(lesson, size, kind) {
+    var pictures = kind === "pictures";
+    var pool = pictures ? pictureForms(lesson) : lesson.forms;
+    return shuffle(pictures ? pictureRows(lesson) : gameRows(lesson)).slice(0, size).map(function (row) {
       var form = anyForm(row);
-      var options = gameOptions(form, lesson.forms);
-      return { ask: "meaning", forms: options.map(gameFormId), answer: options.indexOf(form) };
+      var options = gameOptions(form, pool);
+      return { ask: pictures ? "picture" : "meaning", forms: options.map(gameFormId), answer: options.indexOf(form) };
     });
+  }
+
+  // Every other game of a class is a picture game, as the teacher asked: the
+  // script says which kind the class's last game was. A lesson without
+  // pictures has only word games. The teacher can choose the other kind.
+  function gameKind(lesson) {
+    if (!hasPictures(lesson)) return "words";
+    if (game.kind) return game.kind;
+    return live.remote && live.remote.lastGame === "words" ? "pictures" : "words";
   }
 
   // How many answers to wait for: everyone who joined, until someone has
@@ -5539,8 +5580,14 @@
   }
 
   function startGame(lesson) {
-    var questions = makeGameQuestions(lesson, game.size);
+    var kind = gameKind(lesson);
+    var questions = makeGameQuestions(lesson, Math.min(game.size, gameSizeMost(lesson, kind)), kind);
+    game.kind = ""; // the next game is the other kind again, unless the teacher chooses
     if (questions.length) sendGameMove("gameStart", { lessonId: lesson.id, seconds: game.seconds, questions: questions });
+  }
+
+  function gameSizeMost(lesson, kind) {
+    return (kind === "pictures" ? pictureRows(lesson) : gameRows(lesson)).length;
   }
 
   function endGame() {
@@ -5710,15 +5757,25 @@
 
   // The teacher's card for starting a game, under the class.
   function gameLauncher(lesson) {
-    var available = gameRows(lesson).length;
-    if (available < 2) return null;
+    if (gameRows(lesson).length < 2) return null;
+    var pictures = hasPictures(lesson);
+    var kind = gameKind(lesson);
+    var available = gameSizeMost(lesson, kind);
     var sizes = GAME_SIZES.filter(function (n) { return n < available; });
     if (available <= GAME_SIZES[GAME_SIZES.length - 1]) sizes.push(available);
     if (sizes.indexOf(game.size) < 0) game.size = sizes.indexOf(10) >= 0 ? 10 : sizes[sizes.length - 1];
     return el("section", { class: "card game-launch no-print" }, [
       el("h2", { text: t("Quiz game") }),
-      el("p", { text: t("Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row, and everyone sees the leaderboard after each question.") }),
+      el("p", { text: t("Play a quiz on this lesson with everyone in the class. Each question opens on every student's screen at the same moment, with four answers to choose from. A right answer scores 500 to 1,000 points (more for a fast one), with a bonus for answers right in a row. After each question everyone sees who answered fastest, and the leaderboard.") }),
+      pictures ? el("p", { class: "hint", text: t("Every other game is a picture game: each question shows a picture, to choose its Hebrew.") }) : null,
       el("div", { class: "game-options" }, [
+        pictures ? el("div", { class: "field" }, [
+          el("label", { for: "game-kind", text: t("Kind of game") }),
+          el("select", { id: "game-kind", onchange: function (e) { game.kind = e.target.value; render(); } }, [
+            el("option", { value: "words", selected: kind === "words", text: t("Words") }),
+            el("option", { value: "pictures", selected: kind === "pictures", text: t("Pictures") })
+          ])
+        ]) : null,
         el("div", { class: "field" }, [
           el("label", { for: "game-size", text: t("Questions") }),
           el("select", { id: "game-size", onchange: function (e) { game.size = Number(e.target.value); } }, sizes.map(function (n) {
@@ -5773,7 +5830,7 @@
         head,
         el("p", { class: "game-ready", text: t("Get ready!") }),
         game.count,
-        el("p", { class: "hint game-ready-hint", text: g.ask === "he" ? t("Read the Hebrew and choose what it means.") : t("Read the meaning and choose the Hebrew.") })
+        el("p", { class: "hint game-ready-hint", text: gameReadyHint(g.ask) })
       ]);
     }
     if (stage === "open") {
@@ -5800,17 +5857,7 @@
       nodes.push(el("div", { class: "game-time done", "aria-hidden": "true" }, [el("span")]));
     }
 
-    nodes.push(g.ask === "he"
-      ? el("div", { class: "game-prompt" }, [
-        el("p", { class: "game-q", text: t("What does it mean?") }),
-        el("p", { class: "game-he", lang: "he", dir: "rtl", text: heb(asked.he) }),
-        asked.tr && state.showTr ? el("p", { class: "game-tr", translate: "no", text: trOf(asked) }) : null,
-        speakButton(asked.he)
-      ])
-      : el("div", { class: "game-prompt" }, [
-        el("p", { class: "game-q", text: t("How do you say it in Hebrew?") }),
-        el("p", { class: "game-meaning", text: promptFor(asked) })
-      ]));
+    nodes.push(gamePrompt(g.ask, asked));
 
     var mine = reveal && g.me && g.me.last ? g.me.last.choice : pick ? pick.choice : -1;
     var canAnswer = !teacher && stage === "open" && (!pick || pick.status === "failed");
@@ -5846,11 +5893,63 @@
 
     if (teacher) nodes = nodes.concat(gameTeacherBar(g, reveal));
     else nodes.push(gamePlayerStatus(g, stage, pick, reveal));
-    if (reveal && g.top && g.top.length) {
-      nodes.push(el("h3", { class: "game-board-title", text: t("Leaderboard") }));
-      nodes.push(gameBoardList(g.top));
+    // Who was fastest on this question (an older script doesn't say), then everyone's points.
+    var round = reveal && g.round && g.round.length ? g.round : null;
+    var top = reveal && g.top && g.top.length ? g.top : null;
+    if (round || top) {
+      nodes.push(el("div", { class: "game-boards" }, [
+        round ? el("div", null, [el("h3", { class: "game-board-title", text: t("This question") }), gameRoundList(round)]) : null,
+        top ? el("div", null, [el("h3", { class: "game-board-title", text: t("Leaderboard") }), gameBoardList(top)]) : null
+      ]));
     }
     return el("section", { class: "card game-card" + (reveal ? " revealed" : "") }, nodes);
+  }
+
+  // Everyone who answered the question: the right answers fastest first, with
+  // their time and the points they won, then those who got it wrong.
+  function gameRoundList(list) {
+    var myName = gameMyName();
+    return el("ol", { class: "game-board game-round" }, list.map(function (p) {
+      var cls = (myName && nameKeyOf(p.name) === myName ? "me " : "") + (p.right ? "" : "game-wrong");
+      return el("li", { class: cls.trim() || null }, [
+        el("span", { class: "game-board-place", text: String(p.place) }),
+        el("span", { class: "game-board-name", translate: "no", text: p.name }),
+        p.right
+          ? el("span", { class: "game-board-time", text: gameSecondsText(p.ms) })
+          : el("span", { class: "game-board-time", title: t("Not this time"), text: "✗" }),
+        el("span", { class: "game-board-points", text: p.right ? "+" + Number(p.points || 0).toLocaleString(dateLocale()) : "" })
+      ]);
+    }));
+  }
+
+  function gameSecondsText(ms) {
+    var n = (Math.max(0, Number(ms) || 0) / 1000).toLocaleString(dateLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return t("{n} s", { n: n });
+  }
+
+  // What a question asks with, in the game and the Advanced Quizzes: the
+  // Hebrew (choose what it means), the meaning or the phrase's picture (choose the Hebrew).
+  function gamePrompt(ask, form) {
+    if (ask === "he") {
+      return el("div", { class: "game-prompt" }, [
+        el("p", { class: "game-q", text: t("What does it mean?") }),
+        el("p", { class: "game-he", lang: "he", dir: "rtl", text: heb(form.he) }),
+        form.tr && state.showTr ? el("p", { class: "game-tr", translate: "no", text: trOf(form) }) : null,
+        speakButton(form.he)
+      ]);
+    }
+    return el("div", { class: "game-prompt" }, [
+      el("p", { class: "game-q", text: t("How do you say it in Hebrew?") }),
+      ask === "picture" && form.row.picture
+        ? el("p", { class: "game-picture", role: "img", "aria-label": promptFor(form), translate: "no", text: form.row.picture })
+        : el("p", { class: "game-meaning", text: promptFor(form) })
+    ]);
+  }
+
+  function gameReadyHint(ask) {
+    return ask === "he" ? t("Read the Hebrew and choose what it means.")
+      : ask === "picture" ? t("Look at the picture and choose the Hebrew.")
+      : t("Read the meaning and choose the Hebrew.");
   }
 
   function gameTickText() {
@@ -5952,7 +6051,8 @@
     if (teacher) {
       var lesson = findLesson(g.lessonId);
       nodes.push(el("div", { class: "actions game-actions" }, [
-        lesson ? el("button", { class: "btn primary", type: "button", disabled: game.sending, onclick: function () { startGame(lesson); }, text: game.pending === "gameStart" ? t("Starting…") : t("Play again") }) : null,
+        lesson ? el("button", { class: "btn primary", type: "button", disabled: game.sending, onclick: function () { startGame(lesson); },
+          text: game.pending === "gameStart" ? t("Starting…") : !hasPictures(lesson) ? t("Play again") : gameKind(lesson) === "pictures" ? t("Play a picture game") : t("Play a word game") }) : null,
         el("button", { class: "btn", type: "button", disabled: game.sending, onclick: function () { sendGameMove("gameEnd"); }, text: game.pending === "gameEnd" ? t("Ending…") : t("Back to the words") })
       ]));
     } else {

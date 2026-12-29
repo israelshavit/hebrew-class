@@ -19,14 +19,14 @@ HebrewClass.addLesson({
       ru: { title: "Цвета – צְבָעִים", explanation: "Большинство цветов устроены по одному образцу, с o в последнем слоге: adom, kachol, yarok, tsahov. В женском роде они меняются: aduma, kchula, yeruka, tsehuba.\nKachol — синий; голубой цвет израильского флага называется tchelet." },
       rows: [
         ["Colour", "Tseva", "צֶבַע", "Color", "Cor", "Couleur", "Цвет"],
-        ["Red", "Adom", "אָדֹם", "Rojo", "Vermelho", "Rouge", "Красный"],
-        ["Blue", "Kachol", "כָּחֹל", "Azul", "Azul", "Bleu", "Синий"],
-        ["Green", "Yarok", "יָרֹק", "Verde", "Verde", "Vert", "Зелёный"],
-        ["Yellow", "Tsahov", "צָהֹב", "Amarillo", "Amarelo", "Jaune", "Жёлтый"],
-        ["White", "Lavan", "לָבָן", "Blanco", "Branco", "Blanc", "Белый"],
-        ["Black", "Shachor", "שָׁחֹר", "Negro", "Preto", "Noir", "Чёрный"],
+        ["Red", "Adom", "אָדֹם", "Rojo", "Vermelho", "Rouge", "Красный", "🔴"],
+        ["Blue", "Kachol", "כָּחֹל", "Azul", "Azul", "Bleu", "Синий", "🔵"],
+        ["Green", "Yarok", "יָרֹק", "Verde", "Verde", "Vert", "Зелёный", "🟢"],
+        ["Yellow", "Tsahov", "צָהֹב", "Amarillo", "Amarelo", "Jaune", "Жёлтый", "🟡"],
+        ["White", "Lavan", "לָבָן", "Blanco", "Branco", "Blanc", "Белый", "⚪"],
+        ["Black", "Shachor", "שָׁחֹר", "Negro", "Preto", "Noir", "Чёрный", "⚫"],
         ["Pink", "Varod", "וָרֹד", "Rosa", "Rosa", "Rose", "Розовый"],
-        ["Orange (colour)", "Katom", "כָּתֹם", "Naranja (color)", "Laranja (cor)", "Orange (couleur)", "Оранжевый"],
+        ["Orange (colour)", "Katom", "כָּתֹם", "Naranja (color)", "Laranja (cor)", "Orange (couleur)", "Оранжевый", "🟠"],
         ["What colour is it?", "Eize tseva ze?", "אֵיזֶה צֶבַע זֶה?", "¿De qué color es?", "De que cor é?", "C'est de quelle couleur ?", "Какого это цвета?"]
       ]
     },
@@ -39,14 +39,14 @@ HebrewClass.addLesson({
       ru: { title: "Одежда – בְּגָדִים", explanation: "Michnasayim (брюки), na'alayim (обувь) и garbayim (носки) оканчиваются на -ayim — окончание для пар, как в eynayim (глаза).\nChultza — любой верх: рубашка, блузка или футболка." },
       rows: [
         ["Clothes", "Bgadim", "בְּגָדִים", "Ropa", "Roupas", "Vêtements", "Одежда"],
-        ["Shirt", "Chultza", "חֻלְצָה", "Camisa", "Camisa", "Chemise", "Рубашка"],
-        ["Trousers", "Michnasayim", "מִכְנָסַיִם", "Pantalones", "Calça", "Pantalon", "Брюки"],
-        ["Dress", "Simla", "שִׂמְלָה", "Vestido", "Vestido", "Robe", "Платье"],
+        ["Shirt", "Chultza", "חֻלְצָה", "Camisa", "Camisa", "Chemise", "Рубашка", "👕"],
+        ["Trousers", "Michnasayim", "מִכְנָסַיִם", "Pantalones", "Calça", "Pantalon", "Брюки", "👖"],
+        ["Dress", "Simla", "שִׂמְלָה", "Vestido", "Vestido", "Robe", "Платье", "👗"],
         ["Skirt", "Chatsa'it", "חֲצָאִית", "Falda", "Saia", "Jupe", "Юбка"],
-        ["Shoes", "Na'alayim", "נַעֲלַיִם", "Zapatos", "Sapatos", "Chaussures", "Обувь"],
-        ["Coat", "Me'il", "מְעִיל", "Abrigo", "Casaco", "Manteau", "Пальто"],
-        ["Hat", "Kova", "כּוֹבַע", "Sombrero", "Chapéu", "Chapeau", "Шапка"],
-        ["Socks", "Garbayim", "גַּרְבַּיִם", "Calcetines", "Meias", "Chaussettes", "Носки"]
+        ["Shoes", "Na'alayim", "נַעֲלַיִם", "Zapatos", "Sapatos", "Chaussures", "Обувь", "👞"],
+        ["Coat", "Me'il", "מְעִיל", "Abrigo", "Casaco", "Manteau", "Пальто", "🧥"],
+        ["Hat", "Kova", "כּוֹבַע", "Sombrero", "Chapéu", "Chapeau", "Шапка", "🎩"],
+        ["Socks", "Garbayim", "גַּרְבַּיִם", "Calcetines", "Meias", "Chaussettes", "Носки", "🧦"]
       ]
     },
     {

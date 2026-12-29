@@ -18,15 +18,15 @@ HebrewClass.addLesson({
       fr: { title: "Les transports – תַּחְבּוּרָה", explanation: "Monit (taxi) vient de mone (compteur). Le sherut est un taxi collectif, un minibus qui suit une ligne de bus ; certains roulent pendant Chabbat, quand il n'y a pas de bus.\nOfanayim (vélo) se termine en -ayim, comme une paire : deux roues." },
       ru: { title: "Транспорт – תַּחְבּוּרָה", explanation: "Monit (такси) — от mone (счётчик). Sherut — маршрутное такси-микроавтобус, которое ходит по автобусному маршруту, и некоторые ходят даже в субботу, когда автобусов нет.\nOfanayim (велосипед) оканчивается на -ayim, как пара: два колеса." },
       rows: [
-        ["Bus", "Otobus", "אוֹטוֹבּוּס", "Autobús", "Ônibus", "Bus", "Автобус"],
-        ["Train", "Rakevet", "רַכֶּבֶת", "Tren", "Trem", "Train", "Поезд"],
-        ["Light rail", "Rakevet kala", "רַכֶּבֶת קַלָּה", "Tren ligero", "VLT (veículo leve sobre trilhos)", "Tramway", "Скоростной трамвай"],
-        ["Taxi", "Monit", "מוֹנִית", "Taxi", "Táxi", "Taxi", "Такси"],
-        ["Shared taxi (sherut)", "Sherut", "שֵׁרוּת", "Taxi colectivo (sherut)", "Táxi compartilhado (sherut)", "Taxi collectif (sherout)", "Маршрутное такси (шерут)"],
-        ["Car", "Mechonit", "מְכוֹנִית", "Auto", "Carro", "Voiture", "Машина"],
-        ["Bicycle", "Ofanayim", "אוֹפַנַּיִם", "Bicicleta", "Bicicleta", "Vélo", "Велосипед"],
-        ["Plane", "Matos", "מָטוֹס", "Avión", "Avião", "Avion", "Самолёт"],
-        ["On foot", "Ba-regel", "בָּרֶגֶל", "A pie", "A pé", "À pied", "Пешком"]
+        ["Bus", "Otobus", "אוֹטוֹבּוּס", "Autobús", "Ônibus", "Bus", "Автобус", "🚌"],
+        ["Train", "Rakevet", "רַכֶּבֶת", "Tren", "Trem", "Train", "Поезд", "🚆"],
+        ["Light rail", "Rakevet kala", "רַכֶּבֶת קַלָּה", "Tren ligero", "VLT (veículo leve sobre trilhos)", "Tramway", "Скоростной трамвай", "🚊"],
+        ["Taxi", "Monit", "מוֹנִית", "Taxi", "Táxi", "Taxi", "Такси", "🚕"],
+        ["Shared taxi (sherut)", "Sherut", "שֵׁרוּת", "Taxi colectivo (sherut)", "Táxi compartilhado (sherut)", "Taxi collectif (sherout)", "Маршрутное такси (шерут)", "🚐"],
+        ["Car", "Mechonit", "מְכוֹנִית", "Auto", "Carro", "Voiture", "Машина", "🚗"],
+        ["Bicycle", "Ofanayim", "אוֹפַנַּיִם", "Bicicleta", "Bicicleta", "Vélo", "Велосипед", "🚲"],
+        ["Plane", "Matos", "מָטוֹס", "Avión", "Avião", "Avion", "Самолёт", "✈️"],
+        ["On foot", "Ba-regel", "בָּרֶגֶל", "A pie", "A pé", "À pied", "Пешком", "🚶"]
       ]
     },
     {
@@ -37,10 +37,10 @@ HebrewClass.addLesson({
       fr: { title: "À l'arrêt – בַּתַּחֲנָה", explanation: "La Rav-Kav (« multiligne ») est la carte que les Israéliens utilisent pour les bus, les trains et le tramway.\nKav, c'est une ligne : le numéro du bus, et aussi une ligne sur le papier." },
       ru: { title: "На остановке – בַּתַּחֲנָה", explanation: "Rav-Kav («много маршрутов») — карта, по которой израильтяне ездят на автобусах, поездах и скоростном трамвае.\nKav — линия: номер автобуса, а также линия на бумаге." },
       rows: [
-        ["Stop / Station", "Tachana", "תַּחֲנָה", "Parada / Estación", "Ponto / Estação", "Arrêt / Gare", "Остановка / Станция"],
+        ["Stop / Station", "Tachana", "תַּחֲנָה", "Parada / Estación", "Ponto / Estação", "Arrêt / Gare", "Остановка / Станция", "🚏"],
         ["Central bus station", "Ha-tachana ha-merkazit", "הַתַּחֲנָה הַמֶּרְכָּזִית", "Terminal de autobuses", "Rodoviária", "Gare routière", "Центральная автостанция"],
-        ["Ticket", "Kartis", "כַּרְטִיס", "Boleto", "Passagem", "Billet", "Билет"],
-        ["Rav-Kav (travel card)", "Rav-Kav", "רַב־קַו", "Rav-Kav (tarjeta de transporte)", "Rav-Kav (cartão de transporte)", "Rav-Kav (carte de transport)", "Рав-Кав (проездная карта)"],
+        ["Ticket", "Kartis", "כַּרְטִיס", "Boleto", "Passagem", "Billet", "Билет", "🎫"],
+        ["Rav-Kav (travel card)", "Rav-Kav", "רַב־קַו", "Rav-Kav (tarjeta de transporte)", "Rav-Kav (cartão de transporte)", "Rav-Kav (carte de transport)", "Рав-Кав (проездная карта)", "💳"],
         ["Line (bus number)", "Kav", "קַו", "Línea", "Linha", "Ligne", "Маршрут (номер автобуса)"],
         ["Driver (m/f)", ["Nahag", "Naheget"], ["נַהָג", "נַהֶגֶת"], "Conductor/a (m/f)", "Motorista (m/f)", "Chauffeur (m/f)", "Водитель (м/ж)"],
         ["Platform", "Ratzif", "רָצִיף", "Andén", "Plataforma", "Quai", "Платформа"]

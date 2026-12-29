@@ -18,12 +18,12 @@ HebrewClass.addLesson({
       fr: { title: "Le matin – בַּבֹּקֶר", explanation: "Beaucoup de verbes de ce qu'on se fait à soi-même commencent par hit- : lehit'orer (se réveiller), lehitkale'ach (se doucher), lehitlabesh (s'habiller), comme les verbes pronominaux en français.\nL'infinitif commence par l- : lakum, lishtot." },
       ru: { title: "Утром – בַּבֹּקֶר", explanation: "Многие глаголы о том, что делаешь сам с собой, начинаются с hit-: lehit'orer (просыпаться), lehitkale'ach (принимать душ), lehitlabesh (одеваться) — как русские глаголы на -ся.\nИнфинитив начинается с l-: lakum, lishtot." },
       rows: [
-        ["To wake up", "Lehit'orer", "לְהִתְעוֹרֵר", "Despertarse", "Acordar", "Se réveiller", "Просыпаться"],
+        ["To wake up", "Lehit'orer", "לְהִתְעוֹרֵר", "Despertarse", "Acordar", "Se réveiller", "Просыпаться", "⏰"],
         ["To get up", "Lakum", "לָקוּם", "Levantarse", "Levantar-se", "Se lever", "Вставать"],
-        ["To shower", "Lehitkale'ach", "לְהִתְקַלֵּחַ", "Bañarse", "Tomar banho", "Se doucher", "Принимать душ"],
+        ["To shower", "Lehitkale'ach", "לְהִתְקַלֵּחַ", "Bañarse", "Tomar banho", "Se doucher", "Принимать душ", "🚿"],
         ["To brush your teeth", "Letzachtze'ach shinayim", "לְצַחְצֵחַ שִׁנַּיִם", "Lavarse los dientes", "Escovar os dentes", "Se brosser les dents", "Чистить зубы"],
         ["To get dressed", "Lehitlabesh", "לְהִתְלַבֵּשׁ", "Vestirse", "Vestir-se", "S'habiller", "Одеваться"],
-        ["To drink coffee", "Lishtot kafe", "לִשְׁתּוֹת קָפֶה", "Tomar café", "Tomar café", "Boire un café", "Пить кофе"]
+        ["To drink coffee", "Lishtot kafe", "לִשְׁתּוֹת קָפֶה", "Tomar café", "Tomar café", "Boire un café", "Пить кофе", "☕"]
       ]
     },
     {
@@ -34,11 +34,11 @@ HebrewClass.addLesson({
       fr: { title: "Pendant la journée – בְּמֶשֶׁךְ הַיּוֹם", explanation: "La'asot kniyot, c'est « faire des achats » : en hébreu comme en français, on fait les courses avec la'asot (faire).\nLenakot (nettoyer) et levashel (cuisiner) sont les verbes de la maison de tous les jours." },
       ru: { title: "Днём – בְּמֶשֶׁךְ הַיּוֹם", explanation: "La'asot kniyot — «делать покупки», как и в русском: с глаголом la'asot (делать).\nLenakot (убирать) и levashel (готовить) — обычные глаголы домашних дел." },
       rows: [
-        ["To work", "La'avod", "לַעֲבֹד", "Trabajar", "Trabalhar", "Travailler", "Работать"],
-        ["To study", "Lilmod", "לִלְמֹד", "Estudiar", "Estudar", "Étudier", "Учиться"],
-        ["To cook", "Levashel", "לְבַשֵּׁל", "Cocinar", "Cozinhar", "Cuisiner", "Готовить"],
-        ["To clean", "Lenakot", "לְנַקּוֹת", "Limpiar", "Limpar", "Nettoyer", "Убирать"],
-        ["To do the shopping", "La'asot kniyot", "לַעֲשׂוֹת קְנִיּוֹת", "Hacer las compras", "Fazer compras", "Faire les courses", "Делать покупки"],
+        ["To work", "La'avod", "לַעֲבֹד", "Trabajar", "Trabalhar", "Travailler", "Работать", "💼"],
+        ["To study", "Lilmod", "לִלְמֹד", "Estudiar", "Estudar", "Étudier", "Учиться", "🎓"],
+        ["To cook", "Levashel", "לְבַשֵּׁל", "Cocinar", "Cozinhar", "Cuisiner", "Готовить", "🍳"],
+        ["To clean", "Lenakot", "לְנַקּוֹת", "Limpiar", "Limpar", "Nettoyer", "Убирать", "🧹"],
+        ["To do the shopping", "La'asot kniyot", "לַעֲשׂוֹת קְנִיּוֹת", "Hacer las compras", "Fazer compras", "Faire les courses", "Делать покупки", "🛒"],
         ["To rest", "Lanu'ach", "לָנוּחַ", "Descansar", "Descansar", "Se reposer", "Отдыхать"]
       ]
     },
@@ -50,9 +50,9 @@ HebrewClass.addLesson({
       fr: { title: "Le soir, et à quelle fréquence – בָּעֶרֶב וְכַמָּה פְּעָמִים", explanation: "Af pa'am (jamais) va avec lo (ne… pas) : ani af pa'am lo ro'e televizya, « je ne regarde jamais la télé ».\nTamid (toujours) et lifamim (parfois) se placent d'habitude avant le verbe ou au début." },
       ru: { title: "Вечером, и как часто – בָּעֶרֶב וְכַמָּה פְּעָמִים", explanation: "Af pa'am (никогда) идёт вместе с lo (не), как и в русском «никогда не»: ani af pa'am lo ro'e televizya, «я никогда не смотрю телевизор».\nTamid (всегда) и lifamim (иногда) обычно стоят перед глаголом или в начале фразы." },
       rows: [
-        ["To watch TV", "Lir'ot televizya", "לִרְאוֹת טֶלֶוִיזְיָה", "Ver la tele", "Ver TV", "Regarder la télé", "Смотреть телевизор"],
-        ["To read", "Likro", "לִקְרֹא", "Leer", "Ler", "Lire", "Читать"],
-        ["To go to sleep", "Lalechet lishon", "לָלֶכֶת לִישׁוֹן", "Irse a dormir", "Ir dormir", "Aller se coucher", "Ложиться спать"],
+        ["To watch TV", "Lir'ot televizya", "לִרְאוֹת טֶלֶוִיזְיָה", "Ver la tele", "Ver TV", "Regarder la télé", "Смотреть телевизор", "📺"],
+        ["To read", "Likro", "לִקְרֹא", "Leer", "Ler", "Lire", "Читать", "📖"],
+        ["To go to sleep", "Lalechet lishon", "לָלֶכֶת לִישׁוֹן", "Irse a dormir", "Ir dormir", "Aller se coucher", "Ложиться спать", "🛌"],
         ["Every day", "Kol yom", "כָּל יוֹם", "Todos los días", "Todo dia", "Tous les jours", "Каждый день"],
         ["Usually", "Bederech klal", "בְּדֶרֶךְ כְּלָל", "Por lo general", "Geralmente", "D'habitude", "Обычно"],
         ["Sometimes", "Lifamim", "לִפְעָמִים", "A veces", "Às vezes", "Parfois", "Иногда"],

@@ -20,10 +20,10 @@ HebrewClass.addLesson({
       rows: [
         ["Market", "Shuk", "שׁוּק", "Mercado", "Mercado (feira)", "Marché", "Рынок"],
         ["Stall", "Duchan", "דּוּכָן", "Puesto", "Barraca", "Étal", "Прилавок"],
-        ["Vegetables", "Yerakot", "יְרָקוֹת", "Verduras", "Legumes", "Légumes", "Овощи"],
+        ["Vegetables", "Yerakot", "יְרָקוֹת", "Verduras", "Legumes", "Légumes", "Овощи", "🥕🥦"],
         ["Fruit and vegetables", "Perot vi-yerakot", "פֵּרוֹת וִירָקוֹת", "Frutas y verduras", "Frutas e legumes", "Fruits et légumes", "Фрукты и овощи"],
         ["Seller", "Mocher", "מוֹכֵר", "Vendedor", "Vendedor", "Vendeur", "Продавец"],
-        ["Bag", "Sakit", "שַׂקִּית", "Bolsa", "Sacola", "Sac", "Пакет"],
+        ["Bag", "Sakit", "שַׂקִּית", "Bolsa", "Sacola", "Sac", "Пакет", "🛍️"],
         ["Kilo", "Kilo", "קִילוֹ", "Kilo", "Quilo", "Kilo", "Килограмм"],
         ["Half a kilo", "Chatzi kilo", "חֲצִי קִילוֹ", "Medio kilo", "Meio quilo", "Un demi-kilo", "Полкило"],
         ["Cheap", "Zol", "זוֹל", "Barato", "Barato", "Pas cher", "Дешёвый"],
@@ -38,11 +38,11 @@ HebrewClass.addLesson({
       fr: { title: "L'argent – כֶּסֶף", explanation: "Un shekel vaut 100 agorot. Après un nombre, les Israéliens disent souvent shekel et non shkalim : eser shekel.\nOdef, c'est la monnaie qu'on vous rend, littéralement « ce qui reste »." },
       ru: { title: "Деньги – כֶּסֶף", explanation: "В шекеле 100 агорот. После числа израильтяне часто говорят shekel, а не shkalim: eser shekel.\nOdef — сдача, дословно «то, что осталось сверху»." },
       rows: [
-        ["Money", "Kesef", "כֶּסֶף", "Dinero", "Dinheiro", "Argent", "Деньги"],
-        ["Shekel", "Shekel", "שֶׁקֶל", "Shekel", "Shekel", "Shekel", "Шекель"],
+        ["Money", "Kesef", "כֶּסֶף", "Dinero", "Dinheiro", "Argent", "Деньги", "💰"],
+        ["Shekel", "Shekel", "שֶׁקֶל", "Shekel", "Shekel", "Shekel", "Шекель", "₪"],
         ["Agorot (cents)", "Agorot", "אֲגוֹרוֹת", "Agorot (centavos)", "Agorot (centavos)", "Agorot (centimes)", "Агорот (копейки)"],
         ["Change (money back)", "Odef", "עֹדֶף", "Vuelto", "Troco", "Monnaie", "Сдача"],
-        ["Price", "Mechir", "מְחִיר", "Precio", "Preço", "Prix", "Цена"]
+        ["Price", "Mechir", "מְחִיר", "Precio", "Preço", "Prix", "Цена", "🏷️"]
       ]
     },
     {
@@ -74,7 +74,7 @@ HebrewClass.addLesson({
         ["Machane Yehuda (Jerusalem's market)", "Machane Yehuda", "מַחֲנֵה יְהוּדָה", "Machane Yehuda (mercado de Jerusalén)", "Machane Yehuda (mercado de Jerusalém)", "Mahané Yehouda (marché de Jérusalem)", "Махане Иегуда (рынок в Иерусалиме)"],
         ["The Carmel Market (Tel Aviv)", "Shuk ha-Carmel", "שׁוּק הַכַּרְמֶל", "El mercado del Carmel (Tel Aviv)", "O mercado do Carmel (Tel Aviv)", "Le marché du Carmel (Tel Aviv)", "Рынок Кармель (Тель-Авив)"],
         ["Spices", "Tavlinim", "תַּבְלִינִים", "Especias", "Temperos", "Épices", "Пряности"],
-        ["Nuts", "Egozim", "אֱגוֹזִים", "Nueces", "Nozes", "Noix", "Орехи"]
+        ["Nuts", "Egozim", "אֱגוֹזִים", "Nueces", "Nozes", "Noix", "Орехи", "🥜"]
       ]
     }
   ]

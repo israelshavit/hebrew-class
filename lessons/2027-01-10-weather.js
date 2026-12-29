@@ -19,14 +19,14 @@ HebrewClass.addLesson({
       ru: { title: "Погода – מֶזֶג הָאֲוִיר", explanation: "Mezeg avir (погода) дословно — «смесь воздуха».\nДождь и снег в иврите «спускаются»: yored geshem, «дождь спускается», — это «идёт дождь»." },
       rows: [
         ["Weather", "Mezeg avir", "מֶזֶג אֲוִיר", "El clima", "O tempo", "La météo", "Погода"],
-        ["Sun", "Shemesh", "שֶׁמֶשׁ", "Sol", "Sol", "Soleil", "Солнце"],
-        ["Rain", "Geshem", "גֶּשֶׁם", "Lluvia", "Chuva", "Pluie", "Дождь"],
-        ["Wind", "Ru'ach", "רוּחַ", "Viento", "Vento", "Vent", "Ветер"],
-        ["Cloud", "Anan", "עָנָן", "Nube", "Nuvem", "Nuage", "Облако"],
-        ["Snow", "Sheleg", "שֶׁלֶג", "Nieve", "Neve", "Neige", "Снег"],
-        ["Umbrella", "Mitriya", "מִטְרִיָּה", "Paraguas", "Guarda-chuva", "Parapluie", "Зонт"],
-        ["Hot", "Cham", "חַם", "Caluroso", "Quente", "Chaud", "Жарко"],
-        ["Cold", "Kar", "קַר", "Frío", "Frio", "Froid", "Холодно"]
+        ["Sun", "Shemesh", "שֶׁמֶשׁ", "Sol", "Sol", "Soleil", "Солнце", "☀️"],
+        ["Rain", "Geshem", "גֶּשֶׁם", "Lluvia", "Chuva", "Pluie", "Дождь", "🌧️"],
+        ["Wind", "Ru'ach", "רוּחַ", "Viento", "Vento", "Vent", "Ветер", "🌬️"],
+        ["Cloud", "Anan", "עָנָן", "Nube", "Nuvem", "Nuage", "Облако", "☁️"],
+        ["Snow", "Sheleg", "שֶׁלֶג", "Nieve", "Neve", "Neige", "Снег", "❄️"],
+        ["Umbrella", "Mitriya", "מִטְרִיָּה", "Paraguas", "Guarda-chuva", "Parapluie", "Зонт", "☂️"],
+        ["Hot", "Cham", "חַם", "Caluroso", "Quente", "Chaud", "Жарко", "🥵"],
+        ["Cold", "Kar", "קַר", "Frío", "Frio", "Froid", "Холодно", "🥶"]
       ]
     },
     {
@@ -39,9 +39,9 @@ HebrewClass.addLesson({
       rows: [
         ["Season", "Ona", "עוֹנָה", "Estación", "Estação", "Saison", "Время года"],
         ["Winter", "Choref", "חֹרֶף", "Invierno", "Inverno", "Hiver", "Зима"],
-        ["Spring", "Aviv", "אָבִיב", "Primavera", "Primavera", "Printemps", "Весна"],
+        ["Spring", "Aviv", "אָבִיב", "Primavera", "Primavera", "Printemps", "Весна", "🌸"],
         ["Summer", "Kayitz", "קַיִץ", "Verano", "Verão", "Été", "Лето"],
-        ["Autumn", "Stav", "סְתָו", "Otoño", "Outono", "Automne", "Осень"],
+        ["Autumn", "Stav", "סְתָו", "Otoño", "Outono", "Automne", "Осень", "🍂"],
         ["In summer it's very hot.", "Ba-kayitz cham me'od.", "בַּקַּיִץ חַם מְאוֹד.", "En verano hace mucho calor.", "No verão faz muito calor.", "En été, il fait très chaud.", "Летом очень жарко."],
         ["In winter it rains.", "Ba-choref yored geshem.", "בַּחֹרֶף יוֹרֵד גֶּשֶׁם.", "En invierno llueve.", "No inverno chove.", "En hiver, il pleut.", "Зимой идут дожди."]
       ]
@@ -73,8 +73,8 @@ HebrewClass.addLesson({
       rows: [
         ["Heat wave (sharav)", "Sharav", "שָׁרָב", "Ola de calor (sharav)", "Onda de calor (sharav)", "Vague de chaleur (sharav)", "Знойная жара (шарав)"],
         ["The first rain of the season", "Ha-yoreh", "הַיּוֹרֶה", "La primera lluvia de la temporada", "A primeira chuva da estação", "La première pluie de la saison", "Первый дождь сезона"],
-        ["Desert", "Midbar", "מִדְבָּר", "Desierto", "Deserto", "Désert", "Пустыня"],
-        ["The sea", "Ha-yam", "הַיָּם", "El mar", "O mar", "La mer", "Море"],
+        ["Desert", "Midbar", "מִדְבָּר", "Desierto", "Deserto", "Désert", "Пустыня", "🏜️"],
+        ["The sea", "Ha-yam", "הַיָּם", "El mar", "O mar", "La mer", "Море", "🌊"],
         ["The Sea of Galilee", "Ha-Kineret", "הַכִּנֶּרֶת", "El mar de Galilea", "O mar da Galileia", "Le lac de Tibériade", "Тивериадское озеро (Кинерет)"]
       ]
     }

@@ -18,17 +18,17 @@ HebrewClass.addLesson({
       fr: { title: "La carte – הַתַּפְרִיט", explanation: "Mana, c'est un plat ou une portion : mana rishona (entrée, « premier plat »), mana ikarit (plat principal).\nOf (poulet) veut dire « volaille » : le mot du poulet sur toutes les cartes." },
       ru: { title: "Меню – הַתַּפְרִיט", explanation: "Mana — блюдо или порция: mana rishona (закуска, «первое блюдо»), mana ikarit (основное блюдо).\nOf (курица) значит «птица»: так называют птицу в любом меню." },
       rows: [
-        ["Restaurant", "Mis'ada", "מִסְעָדָה", "Restaurante", "Restaurante", "Restaurant", "Ресторан"],
+        ["Restaurant", "Mis'ada", "מִסְעָדָה", "Restaurante", "Restaurante", "Restaurant", "Ресторан", "🍽️"],
         ["Menu", "Tafrit", "תַּפְרִיט", "Menú", "Cardápio", "Carte (menu)", "Меню"],
         ["Waiter (m/f)", ["Meltzar", "Meltzarit"], ["מֶלְצַר", "מֶלְצָרִית"], "Mesero/a (m/f)", ["Garçom", "Garçonete"], ["Serveur", "Serveuse"], ["Официант","Официантка"]],
         ["Dish / Portion", "Mana", "מָנָה", "Plato (porción)", "Prato (porção)", "Plat (portion)", "Блюдо / Порция"],
         ["Starter", "Mana rishona", "מָנָה רִאשׁוֹנָה", "Entrada", "Entrada", "Entrée", "Закуска"],
         ["Main course", "Mana ikarit", "מָנָה עִקָּרִית", "Plato principal", "Prato principal", "Plat principal", "Основное блюдо"],
-        ["Dessert", "Kinu'ach", "קִנּוּחַ", "Postre", "Sobremesa", "Dessert", "Десерт"],
-        ["Soup", "Marak", "מָרָק", "Sopa", "Sopa", "Soupe", "Суп"],
-        ["Meat", "Basar", "בָּשָׂר", "Carne", "Carne", "Viande", "Мясо"],
-        ["Chicken", "Of", "עוֹף", "Pollo", "Frango", "Poulet", "Курица"],
-        ["Fish", "Dag", "דָּג", "Pescado", "Peixe", "Poisson", "Рыба"]
+        ["Dessert", "Kinu'ach", "קִנּוּחַ", "Postre", "Sobremesa", "Dessert", "Десерт", "🍰"],
+        ["Soup", "Marak", "מָרָק", "Sopa", "Sopa", "Soupe", "Суп", "🍲"],
+        ["Meat", "Basar", "בָּשָׂר", "Carne", "Carne", "Viande", "Мясо", "🥩"],
+        ["Chicken", "Of", "עוֹף", "Pollo", "Frango", "Poulet", "Курица", "🍗"],
+        ["Fish", "Dag", "דָּג", "Pescado", "Peixe", "Poisson", "Рыба", "🐟"]
       ]
     },
     {
@@ -44,7 +44,7 @@ HebrewClass.addLesson({
         ["Can I have the menu?", "Efshar tafrit?", "אֶפְשָׁר תַּפְרִיט?", "¿Me trae el menú?", "Pode me trazer o cardápio?", "Je peux avoir la carte ?", "Можно меню?"],
         ["What do you recommend? (to m/f)", ["Ma ata mamlitz?", "Ma at mamlitza?"], ["מָה אַתָּה מַמְלִיץ?", "מָה אַתְּ מַמְלִיצָה?"], "¿Qué me recomiendas? (a él/ella)", "O que você recomenda? (para ele/ela)", "Qu'est-ce que tu recommandes ? (à lui/elle)", "Что ты посоветуешь? (ему/ей)"],
         ["I'll have the fish.", "Ani ekach et ha-dag.", "אֲנִי אֶקַּח אֶת הַדָּג.", "Yo quiero el pescado.", "Vou querer o peixe.", "Je prends le poisson.", "Я возьму рыбу."],
-        ["Is it spicy?", "Ze charif?", "זֶה חָרִיף?", "¿Es picante?", "É apimentado?", "C'est épicé ?", "Это острое?"]
+        ["Is it spicy?", "Ze charif?", "זֶה חָרִיף?", "¿Es picante?", "É apimentado?", "C'est épicé ?", "Это острое?", "🌶️"]
       ]
     },
     {
@@ -69,10 +69,10 @@ HebrewClass.addLesson({
       fr: { title: "À la fin du repas – בְּסוֹף הָאֲרוּחָה", explanation: "Mitchalkim? (on partage ?), c'est ainsi que les Israéliens proposent de partager l'addition.\nMetzuyenet est le féminin de metzuyan (excellent, leçon 1), parce qu'arucha (repas) est féminin." },
       ru: { title: "В конце трапезы – בְּסוֹף הָאֲרוּחָה", explanation: "Mitchalkim? (поделим?) — так израильтяне предлагают разделить счёт.\nMetzuyenet — женский род от metzuyan (отличный, урок 1), потому что arucha (трапеза) — женского рода." },
       rows: [
-        ["Can we have the bill?", "Efshar et ha-cheshbon?", "אֶפְשָׁר אֶת הַחֶשְׁבּוֹן?", "¿Nos trae la cuenta?", "Pode trazer a conta?", "On peut avoir l'addition ?", "Можно счёт?"],
+        ["Can we have the bill?", "Efshar et ha-cheshbon?", "אֶפְשָׁר אֶת הַחֶשְׁבּוֹן?", "¿Nos trae la cuenta?", "Pode trazer a conta?", "On peut avoir l'addition ?", "Можно счёт?", "🧾"],
         ["Shall we split it?", "Mitchalkim?", "מִתְחַלְּקִים?", "¿Dividimos?", "Vamos dividir?", "On partage ?", "Поделим?"],
         ["I'll pay. (m/f)", ["Ani meshalem.", "Ani meshalemet."], ["אֲנִי מְשַׁלֵּם.", "אֲנִי מְשַׁלֶּמֶת."], "Yo pago. (m/f)", "Eu pago. (m/f)", "Je paie. (m/f)", "Я заплачу. (м/ж)"],
-        ["The meal was excellent.", "Ha-arucha hayta metzuyenet.", "הָאֲרוּחָה הָיְתָה מְצֻיֶּנֶת.", "La comida estuvo excelente.", "A refeição estava excelente.", "Le repas était excellent.", "Трапеза была отличной."]
+        ["The meal was excellent.", "Ha-arucha hayta metzuyenet.", "הָאֲרוּחָה הָיְתָה מְצֻיֶּנֶת.", "La comida estuvo excelente.", "A refeição estava excelente.", "Le repas était excellent.", "Трапеза была отличной.", "😋"]
       ]
     }
   ]
